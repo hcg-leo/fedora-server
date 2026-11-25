@@ -141,7 +141,7 @@ sudo docker compose -f /home/hcg_leo/fedora-server/jellyfin/jellyfin.yml up -d
 
 ### qbittorrent
 
-get the wireguard key from `https://account.protonvpn.com/downloads` wireguard configuration. remember to turn on `NAT-PMP`. copy the `PrivateKey` into `.env`
+get the wireguard key from `https://account.protonvpn.com/downloads` wireguard configuration, or whatever vpn provider you use
 
 ```
 cd /home/hcg_leo/fedora-server/qbittorrent
@@ -159,13 +159,15 @@ get the temporary web ui password
 sudo docker logs qbittorrent
 ```
 
-open qBittorrents web ui, go to settings --> web ui tab --> auth and tick `bypass authentication for clients on localhost`
+`Settings --> Web UI --> Authentication` - tick "Bypass authentication for clients on localhost", then change your password
+`Settings --> BitTorrent` - uncheck "Torrent Queueing" so you can seed more
+`Settings --> Advanced --> Network Interface` - select `tun0` to bind your VPN
 
 ```
 sudo docker compose -f /home/hcg_leo/fedora-server/qbittorrent/qbittorrent.yml up -d --force-recreate
 ```
 
-test at `https://ipleak.net/` - check if match with gluetun log
+test at `https://ipleak.net/` with their torrent address detection 
 
 ### forgejo
 
@@ -206,27 +208,7 @@ nvim .env
 sudo docker compose -f /home/hcg_leo/fedora-server/webdav/webdav.yml up -d
 ```
 
-install the `remotely save` community plugin and set:
-
-- remote service: `WebDAV` - couchdb too complicated for this
+config for the remotely save plugin:
 - server address: `https://webdav.hcg-leo.duckdns.org`
-- username / password: same as `.env`
-- auth type: `basic`
 - run on startup: `1 second`
 - save on sync: `enabled`
-
-### vikunja
-
-```
-cd /home/hcg_leo/fedora-server/vikunja
-echo "SECRET=$(od -An -tx1 -N32 /dev/urandom | tr -d ' \n')" > .env
-```
-
-```
-sudo docker compose -f /home/hcg_leo/fedora-server/vikunja/vikunja.yml up -d
-sudo docker restart caddy
-```
-
-```
-sudo docker exec -it vikunja /app/vikunja/vikunja user create -u hcg-leo -e 'email'
-```
