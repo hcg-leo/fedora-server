@@ -11,4 +11,5 @@ services:
             - /home/hcg_leo/fedora-server/jellyfin/media/admin/movies:/movies
             - /home/hcg_leo/fedora-server/jellyfin/media/admin/shows:/shows
             - /home/hcg_leo/fedora-server/jellyfin/media/admin/music:/music
+            - /home/hcg_leo/fedora-server/qbittorrent/downloads:/downloads
         restart: unless-stopped

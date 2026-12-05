@@ -159,9 +159,11 @@ get the temporary web ui password
 sudo docker logs qbittorrent
 ```
 
-`Settings --> Web UI --> Authentication` - tick "Bypass authentication for clients on localhost", then change your password
-`Settings --> BitTorrent` - uncheck "Torrent Queueing" so you can seed more
-`Settings --> Advanced --> Network Interface` - select `tun0` to bind your VPN
+Settings --> Web UI --> Authentication - tick "bypass authentication for clients on localhost", then change your password
+
+Settings --> BitTorrent - uncheck "torrent queueing"
+
+Settings --> Advanced --> Network Interface - select `tun0` to bind your VPN
 
 ```
 sudo docker compose -f /home/hcg_leo/fedora-server/qbittorrent/qbittorrent.yml up -d --force-recreate

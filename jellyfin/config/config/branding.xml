@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <BrandingOptions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <LoginDisclaimer>"abandon your fear. look forward. move forward and never stop."</LoginDisclaimer>
+  <LoginDisclaimer />
   <CustomCss>:root {
     --nord0: 46, 52, 64;
     --nord1: 59, 66, 82;
@@ -19,32 +19,31 @@
     --nord14: 163, 190, 140;
     --nord15: 180, 142, 173;
 
-    --success: var(--nord14);
-    --success-text: var(--nord6);
-
-    --warning: var(--nord13);
-    --warning-text: var(--nord6);
-
-    --error: var(--nord11);
-    --error-text: var(--nord6);
-
-    --primary: var(--nord9);
-    --primary-text: var(--nord6);
-
-    --primary-light: var(--nord8);
-    --primary-text-light: var(--nord6);
-
-    --secondary: var(--nord15);
-    --secondary-text: var(--nord6);
-
-    --tertiary: var(--nord10);
-    --tertiary-text: var(--nord6);
-
     --bg: var(--nord0);
     --bg-light: var(--nord1);
+    --border: var(--nord3);
+    --hover: var(--nord2);
+    --active: var(--nord3);
 
     --text: var(--nord6);
     --text-light: var(--nord4);
+
+    --primary: var(--nord9);
+    --primary-text: var(--nord0);
+    --tertiary: var(--nord10);
+
+    --success: var(--nord14);
+    --warning: var(--nord13);
+    --error: var(--nord11);
+}
+
+html {
+    color: rgb(var(--text));
+    color-scheme: dark;
+    background: rgb(var(--bg));
+    font-family: Nunito, Noto Sans, Noto Sans HK, Noto Sans JP, Noto Sans KR,
+        Noto Sans SC, Noto Sans TC, sans-serif !important;
+    font-size: 16px;
 }
 
 h2,
@@ -52,105 +51,90 @@ h3 {
     font-weight: bold;
 }
 
-.skinHeader,
-html {
-    color: rgb(var(--text));
+*,
+*::before,
+*::after {
+    border-radius: 0 !important;
+    box-shadow: none !important;
 }
 
-.wizardStartForm,
-.ui-corner-all,
-.ui-shadow {
-    background-color: #303030;
+.backgroundContainer,
+.backgroundContainer.withBackdrop,
+.dialog,
+.nowPlayingPlaylist,
+.nowPlayingContextMenu {
+    background: rgb(var(--bg));
 }
 
-.emby-collapsible-button {
-    background: rgb(var(--bg-light));
-    border: none;
-    padding-left: 1.5rem !important;
-    padding-right: 1.5rem !important;
-    transition: none !important;
-    border-radius: 999999px;
+.dialog,
+.actionSheet,
+.centeredDialog {
+    border: 1px solid rgb(var(--border));
 }
 
-.collapseContent {
-    margin-top: 0.5rem;
-    border-radius: 2rem;
-    background-color: rgb(var(--bg-light));
-}
-
-/* #region emby-collapse-has */
-/* .emby-collapse:has(.collapseContent.hide) .emby-collapsible-button { */
-/*     border-radius: 999999px; */
-/*     transition: none !important; */
-/* } */
-
-/* .emby-collapse:has(.collapseContent.expanded) .emby-collapsible-button { */
-/*     border-top-left-radius: 2rem; */
-/*     border-top-right-radius: 2rem; */
-/*     border-bottom-left-radius: 0; */
-/*     border-bottom-right-radius: 0; */
-/* } */
-/* .emby-collapse:has(.collapseContent.expanded) .collapseContent { */
-/*     border-bottom-left-radius: 2rem; */
-/*     border-bottom-right-radius: 2rem; */
-/* } */
-/* #endregion */
-
-.formDialogHeader:not(.formDialogHeader-clear),
-.skinHeader-withBackground {
-    color: var(--text);
-    background: rgb(var(--bg-light));
+.tmla-mask.backdrop {
+    background: rgba(var(--nord0), 0.7);
 }
 
 .skinHeader {
-    width: calc(100% - 2rem);
-    margin: 0 auto;
-    border-radius: 1rem;
-    padding: 0.75rem;
+    width: 100%;
+    margin: 0;
+    padding: 0.5rem 1rem;
+    top: 0;
     box-sizing: border-box;
-    top: 0.5rem;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    color: rgb(var(--text));
+    border-bottom: 1px solid rgb(var(--border));
     transition: transform 0.1s linear;
 }
 
+.skinHeader-withBackground,
+.skinHeader.skinHeader-blurred,
+.formDialogHeader:not(.formDialogHeader-clear) {
+    color: rgb(var(--text));
+    background: rgb(var(--bg-light));
+}
+
 .skinHeader.headroom--unpinned {
-    transform: translateY(calc(-100% - 1rem));
+    transform: translateY(-100%);
 }
 
 .videoPlayerContainer ~ .skinHeader {
     background: transparent !important;
+    border-bottom: none;
 }
 
-.libraryPage:not(.noSecondaryNavPage) {
-    /* padding-top: 7.5em !important; */
-    padding-top: 10em !important;
+.emby-tabs {
+    padding: 0.25rem 0;
 }
 
-.libraryPage .editPageSidebar {
-    top: 6.5rem;
-    height: calc(100% - 7rem);
-    border-color: rgb(var(--nord2));
+.emby-tab-button {
+    color: rgb(var(--text-light));
+    font-size: 1rem;
+    font-weight: bold;
+    padding: 0.5rem 1rem;
 }
 
-.libraryPage .editPageInnerContent {
-    padding-top: 0;
-    padding-right: 1rem;
-    box-sizing: border-box;
+.emby-tabs .emby-tab-button:not(:first-child) {
+    margin-left: 0.5rem;
 }
 
-.libraryPage .editPageInnerContent &gt; .formDialogHeader {
-    border-radius: 1rem;
-    padding-left: 1rem;
-    padding-right: 1rem;
+.emby-tab-button-active {
+    color: rgb(var(--primary-text));
+    background: rgb(var(--primary));
 }
 
-.libraryPage.metadataEditorPage {
-    padding-top: 6.5em !important;
+.emby-tab-button:not(.emby-tab-button-active):hover {
+    background: rgb(var(--hover));
 }
 
-.skinHeader.skinHeader-blurred {
-    background: rgba(var(--bg-light), 0.9);
-    backdrop-filter: blur(12px);
+.emby-tab-button:not(.emby-tab-button-active):active {
+    background: rgb(var(--active));
+}
+
+.emby-tab-button.show-focus:focus {
+    transform: none !important;
+    color: rgb(var(--bg)) !important;
+    background: rgb(var(--text)) !important;
 }
 
 .pageTitleWithDefaultLogo {
@@ -161,14 +145,116 @@ html {
     background-image: url(../../assets/img/icon-transparent.png);
 }
 
-@media screen and (max-width: 380px) {
-    .pageTitleWithLogo {
-        display: none;
-    }
+.mainDrawer {
+    height: 100%;
+    top: 0 !important;
+    background: rgb(var(--bg-light));
+    box-sizing: border-box;
+}
 
-    .pageTitle {
-        display: none;
-    }
+[dir="ltr"] .mainDrawer {
+    border-right: 1px solid rgb(var(--border));
+}
+
+[dir="rtl"] .mainDrawer {
+    border-left: 1px solid rgb(var(--border));
+}
+
+.mainDrawer.drawer-open {
+    transform: translateX(100%) !important;
+}
+
+.mainDrawer-scrollContainer {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.drawerContent {
+    padding-bottom: 0;
+}
+
+[dir="ltr"] .navMenuOption,
+[dir="rtl"] .navMenuOption {
+    padding-left: 1.5rem !important;
+    padding-right: 1.5rem !important;
+}
+
+.navMenuOptionText {
+    font-weight: bold;
+}
+
+.navMenuOption:not(.navMenuOption-selected):hover {
+    background: rgb(var(--hover));
+}
+
+.navMenuOption:not(.navMenuOption-selected):focus {
+    background: rgb(var(--active));
+}
+
+.navMenuOption-selected {
+    background: rgb(var(--primary)) !important;
+    color: rgb(var(--primary-text));
+}
+
+.mainDrawer .material-icons.notifications {
+    background: transparent !important;
+}
+
+.material-icons.notifications,
+.material-icons.notifications_active {
+    background-color: rgb(var(--primary)) !important;
+}
+
+.material-icons.notifications_off {
+    background-color: rgb(var(--nord3)) !important;
+}
+
+.libraryPage:not(.noSecondaryNavPage) {
+    padding-top: 9.5em !important;
+}
+
+.libraryPage.metadataEditorPage,
+.standalonePage {
+    padding-top: 6em !important;
+}
+
+.libraryPage .editPageSidebar {
+    top: 6rem;
+    height: calc(100% - 6rem);
+    border-color: rgb(var(--border));
+}
+
+.libraryPage .editPageInnerContent {
+    padding-top: 0;
+    padding-right: 1rem;
+    box-sizing: border-box;
+}
+
+.libraryPage .editPageInnerContent &gt; .formDialogHeader {
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+.itemsContainer {
+    gap: 1.5rem;
+}
+
+.itemsContainer.vertical-list {
+    gap: 0.25rem;
+}
+
+.itemsContainer &gt; .card &gt; .cardBox {
+    margin: 0 !important;
+}
+
+#seriesTab .itemsContainer,
+#episodesTab .itemsContainer,
+#studiosTab .itemsContainer,
+#musicRecommendedPage #albumsTab .itemsContainer,
+#musicRecommendedPage #albumArtistsTab .itemsContainer,
+#musicRecommendedPage #artistsTab .itemsContainer,
+#musicRecommendedPage #genresTab .itemsContainer {
+    justify-content: center;
 }
 
 @media screen and (min-width: 100em) {
@@ -185,114 +271,81 @@ html {
     }
 }
 
-html {
-    color-scheme: dark;
-    background: rgb(var(--bg));
-    font-family: Nunito, Noto Sans, Noto Sans HK, Noto Sans JP, Noto Sans KR,
-        Noto Sans SC, Noto Sans TC, sans-serif !important;
-    font-size: 16px;
-}
-
-.backgroundContainer,
-.dialog,
-.nowPlayingPlaylist,
-.nowPlayingContextMenu {
-    background: rgb(var(--bg));
-    -webkit-background-size: 100% 100%;
-    background-size: 100% 100%;
-}
-
-.dialog {
-    box-shadow: 0px 1px 10px rgba(0, 0, 0, 0.15);
-}
-
-.backgroundContainer.withBackdrop {
-    background: -webkit-gradient(
-        linear,
-        left top,
-        left bottom,
-        from(rgba(192, 212, 222, 0.94)),
-        color-stop(rgba(235, 250, 254, 0.94)),
-        color-stop(rgba(227, 220, 212, 0.94)),
-        color-stop(rgba(206, 214, 216, 0.94)),
-        to(rgba(192, 211, 218, 0.94))
-    );
-    background: -webkit-linear-gradient(
-        top,
-        rgba(192, 212, 222, 0.94),
-        rgba(235, 250, 254, 0.94),
-        rgba(227, 220, 212, 0.94),
-        rgba(206, 214, 216, 0.94),
-        rgba(192, 211, 218, 0.94)
-    );
-    background: -o-linear-gradient(
-        top,
-        rgba(192, 212, 222, 0.94),
-        rgba(235, 250, 254, 0.94),
-        rgba(227, 220, 212, 0.94),
-        rgba(206, 214, 216, 0.94),
-        rgba(192, 211, 218, 0.94)
-    );
-    background: linear-gradient(
-        to bottom,
-        rgba(192, 212, 222, 0.94),
-        rgba(235, 250, 254, 0.94),
-        rgba(227, 220, 212, 0.94),
-        rgba(206, 214, 216, 0.94),
-        rgba(192, 211, 218, 0.94)
-    );
-}
-
-.actionSheet,
-.centeredDialog {
+.cardBox {
     overflow: hidden;
-    border-radius: 1rem !important;
-    background: rgb(var(--bg-light), 0.9);
-    backdrop-filter: blur(12px);
+    background-color: rgb(var(--bg-light));
+    border: 1px solid rgb(var(--border));
 }
 
-.layout-tv .actionSheet {
-    border-radius: 0 !important;
+.cardFooter {
+    background-color: rgb(var(--bg-light));
 }
 
-.layout-tv .actionSheet .listItem:hover,
-.layout-tv .actionSheet .listItem:focus {
-    color: rgb(var(--bg));
-    background: rgb(var(--text));
+.cardBox &gt; .cardText:first-child,
+.cardText-first {
+    padding-top: 0.5rem;
 }
 
-.actionSheet .listItem {
-    border-radius: 999999px;
+.cardBox &gt; .cardText:last-child {
+    padding-bottom: 0.5rem;
 }
 
-.actionSheet .listItem:hover,
-.actionSheet .listItem:focus {
-    background: rgb(var(--nord2));
+.card:focus .cardBox.visualCardBox,
+.card:focus .cardBox:not(.visualCardBox) .cardScalable {
+    border: 1px solid rgb(var(--primary)) !important;
 }
 
-.actionSheet .listItem:active {
-    background: rgb(var(--nord3));
+.cardText-secondary,
+.fieldDescription,
+.guide-programNameCaret,
+.listItem .secondary,
+.nowPlayingBarSecondaryText,
+.programSecondaryTitle,
+.secondaryText {
+    color: rgb(var(--text-light));
 }
 
-.actionSheetContent {
-    padding: 0.5rem 0.25rem !important;
+.cardFooter-vibrant .cardText-secondary {
+    color: inherit;
+    opacity: 0.5;
+}
+
+.paperList,
+.cardBox:not(.visualCardBox) .cardPadder {
+    background-color: rgba(var(--nord0), 0.4);
+}
+
+.cardPadder .cardImageIcon {
+    color: rgb(var(--nord2));
+}
+
+.defaultCardBackground1 {
+    background-color: rgb(var(--nord9));
+}
+
+.defaultCardBackground2 {
+    background-color: rgb(var(--nord11));
+}
+
+.defaultCardBackground3 {
+    background-color: rgb(var(--nord12));
+}
+
+.defaultCardBackground4 {
+    background-color: rgb(var(--nord14));
+}
+
+.defaultCardBackground5 {
+    background-color: rgb(var(--nord15));
 }
 
 @media (hover: hover) and (pointer: fine) {
-    .paper-icon-button-light:hover:not(:disabled) {
-        background-color: rgb(var(--nord2));
-    }
-
     .cardOverlayButton.paper-icon-button-light:hover:not(:disabled),
     .cardOverlayButton.cardOverlayButton:hover:not(:disabled) {
         background-color: rgba(var(--nord2), 0.2) !important;
     }
 
-    .cardBox .cardScalable .cardOverlayButtonIcon {
-        background-color: transparent !important;
-    }
-
-    .cardBox .cardOverlayButton.cardOverlayButton.cardOverlayFab-primary:hover {
+    .cardBox .cardOverlayButton.cardOverlayFab-primary:hover {
         background-color: rgba(var(--primary), 0.8) !important;
     }
 }
@@ -305,62 +358,8 @@ html {
     background-color: rgba(var(--nord3), 0.2) !important;
 }
 
-.cardBox .cardOverlayButton.cardOverlayButton.cardOverlayFab-primary {
+.cardBox .cardOverlayButton.cardOverlayFab-primary {
     background-color: rgba(var(--bg-light), 0.7) !important;
-}
-
-.fab,
-.raised {
-    color: rgb(var(--text));
-    background: rgb(var(--bg-light));
-    font-weight: bold;
-}
-
-.raised {
-    border-radius: 999999px;
-    padding-left: 1.5rem !important;
-    padding-right: 1.5rem !important;
-}
-
-.button-flat:hover,
-.button-flat:focus {
-    background: transparent !important;
-}
-
-.button-flat:focus {
-    color: rgb(var(--primary)) !important;
-}
-
-.fab:hover,
-.raised:hover {
-    background: rgb(var(--nord2));
-}
-
-.fab:focus,
-.raised:focus {
-    background: rgb(var(--nord3));
-}
-
-a[data-role="button"] {
-    background: #fff !important;
-    background: rgba(0, 0, 0, 0.14) !important;
-}
-
-.button-submit {
-    color: rgb(var(--primary-text));
-    background: rgb(var(--primary));
-}
-
-.button-submit:hover {
-    background: rgb(var(--primary));
-}
-
-.button-submit:focus {
-    background: rgb(var(--primary));
-}
-
-.card .cardContent {
-    border-radius: 0 !important;
 }
 
 .userProfilesPage .localUsers .card .cardFooter,
@@ -380,7 +379,6 @@ a[data-role="button"] {
     display: flex;
     align-items: center;
     grid-area: 1 / 1;
-
     font-weight: bold;
 }
 
@@ -404,43 +402,112 @@ a[data-role="button"] {
     display: none;
 }
 
-.cardFooter .paper-icon-button-light:hover:not(:disabled) {
-    background-color: rgb(var(--nord2));
+.listItem-border {
+    border: none !important;
 }
 
-.paper-icon-button-light.show-focus:focus {
-    transform: none;
+.listItem {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+    box-sizing: border-box;
+}
+
+.listItem:hover {
+    background: rgb(var(--hover));
+}
+
+.listItem:focus {
+    background: rgb(var(--active));
+}
+
+.itemsContainer.vertical-list &gt; .listItem &gt; .listItemImage:first-child {
+    margin-left: 0.5rem;
+}
+
+.actionSheet,
+.centeredDialog {
+    overflow: hidden;
+    background: rgb(var(--bg-light));
+}
+
+.actionSheetContent {
+    padding: 0.25rem !important;
+}
+
+.actionSheet .listItem:hover,
+.actionSheetMenuItem:hover {
+    background: rgb(var(--hover));
+}
+
+.actionSheet .listItem:focus {
+    background: rgb(var(--active));
+}
+
+.actionsheetDivider {
+    background: rgb(var(--border));
+}
+
+.layout-tv .actionSheet .listItem:hover,
+.layout-tv .actionSheet .listItem:focus {
     color: rgb(var(--bg));
     background: rgb(var(--text));
 }
 
+.fab,
+.raised {
+    color: rgb(var(--text));
+    background: rgb(var(--bg-light));
+    border: 1px solid rgb(var(--border));
+    font-weight: bold;
+}
+
+.raised {
+    padding-left: 1.5rem !important;
+    padding-right: 1.5rem !important;
+}
+
+.fab:hover,
+.raised:hover,
+.emby-button:focus,
+.emby-button.show-focus:focus {
+    background: rgb(var(--hover));
+}
+
+.emby-button.show-focus:focus {
+    transform: none;
+}
+
+.fab:focus,
+.raised:focus {
+    background: rgb(var(--active));
+}
+
+.button-submit {
+    color: rgb(var(--primary-text));
+    background: rgb(var(--primary));
+    border-color: rgb(var(--primary));
+}
+
+.button-submit:hover,
+.button-submit:focus {
+    background: rgb(var(--nord8));
+    border-color: rgb(var(--nord8));
+}
+
 .button-delete {
-    background: rgb(247, 0, 0);
-    color: rgba(255, 255, 255, 0.87);
+    color: rgb(var(--nord6));
+    background: rgb(var(--error));
+    border-color: rgb(var(--error));
 }
 
-fieldset {
-    border-color: rgb(var(--nord2));
-    border-radius: 1rem;
+.button-flat:hover,
+.button-flat:focus {
+    background: transparent !important;
 }
 
-.checkboxLabel {
-    color: inherit;
-}
-
-.selectLabel {
-    color: rgb(var(--text));
-    font-weight: bold;
-}
-
-.checkboxListLabel,
-.inputLabel,
-.inputLabelUnfocused,
-.paperListLabel,
-.textareaLabelUnfocused,
-.textareaLabel {
-    color: rgb(var(--text));
-    font-weight: bold;
+.button-flat:focus,
+.buttonActive {
+    color: rgb(var(--primary)) !important;
 }
 
 .button-link,
@@ -451,109 +518,130 @@ fieldset {
     font-weight: bold;
 }
 
+a[data-role="button"] {
+    background: rgb(var(--bg-light)) !important;
+}
+
+.paper-icon-button-light.show-focus:focus {
+    transform: none;
+    color: rgb(var(--bg));
+    background: rgb(var(--text));
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .paper-icon-button-light:hover:not(:disabled),
+    .cardFooter .paper-icon-button-light:hover:not(:disabled) {
+        background-color: rgb(var(--hover));
+    }
+}
+
+.userPreferencesPage .readOnlyContent .emby-button:focus {
+    background: transparent !important;
+}
+
+.emby-collapsible-button {
+    background: rgb(var(--bg-light));
+    border: 1px solid rgb(var(--border));
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+    transition: none !important;
+}
+
+.collapseContent {
+    margin-top: 0.25rem;
+    background-color: rgb(var(--bg-light));
+    border: 1px solid rgb(var(--border));
+}
+
+fieldset {
+    border: 1px solid rgb(var(--border));
+}
+
+.wizardStartForm,
+.ui-corner-all,
+.ui-shadow {
+    background-color: rgb(var(--bg-light));
+}
+
+.checkboxLabel {
+    color: inherit;
+}
+
+.checkboxListLabel,
+.inputLabel,
+.inputLabelUnfocused,
+.paperListLabel,
+.selectLabel,
+.textareaLabelUnfocused,
+.textareaLabel {
+    color: rgb(var(--text));
+    font-weight: bold;
+}
+
+.emby-input,
+.emby-textarea,
+.emby-select-withcolor {
+    color: rgb(var(--text));
+    background: rgb(var(--bg-light));
+    border: 1px solid rgb(var(--border));
+}
+
+.emby-input {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+}
+
+.emby-textarea {
+    padding: 0.5rem 0.75rem;
+    min-height: 8rem;
+    resize: vertical;
+}
+
+.emby-select {
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+}
+
+.emby-input:focus,
+.emby-textarea:focus,
+.emby-select-withcolor:focus,
+.emby-checkbox:checked + span + .checkboxOutline {
+    border-color: rgb(var(--primary));
+}
+
+.emby-select-focusscale:focus {
+    transform: none;
+}
+
+.emby-select-withcolor &gt; option {
+    color: rgb(var(--text));
+    background: rgb(var(--bg-light));
+}
+
+.emby-select-tv-withcolor:focus {
+    color: rgb(var(--primary-text));
+    background: rgb(var(--primary));
+}
+
 .checkboxOutline {
     border-color: currentColor;
-    border-radius: 0.5rem;
 }
 
-.paperList,
-.visualCardBox,
-.cardBox:not(.visualCardBox) .cardPadder {
-    background-color: rgba(0, 0, 0, 0.1);
-    border-radius: 0.5rem;
-    box-shadow: none !important;
+.emby-checkbox:focus + span + .checkboxOutline {
+    border-color: rgb(var(--text));
 }
 
-.visualCardBox {
-    box-shadow: none;
-}
-
-.defaultCardBackground1 {
-    background-color: rgb(var(--nord9));
-}
-
-.defaultCardBackground2 {
-    background-color: rgb(var(--nord11));
-}
-
-.defaultCardBackground3 {
-    background-color: rgb(var(--nord12));
-}
-
-.defaultCardBackground4 {
-    background-color: rgb(var(--nord14));
-}
-
-.defaultCardBackground5 {
-    background-color: rgb(var(--nord15));
-}
-
-.cardText-secondary,
-.fieldDescription,
-.guide-programNameCaret,
-.listItem .secondary,
-.nowPlayingBarSecondaryText,
-.programSecondaryTitle,
-.secondaryText {
-    color: rgb(var(--text-light));
-}
-
-.actionsheetDivider {
-    background: rgb(var(--nord2));
-}
-
-.cardBox {
-    overflow: hidden;
-    background-color: rgb(var(--bg-light));
-}
-
-.cardFooter {
-    background-color: rgb(var(--bg-light));
-}
-
-.cardBox &gt; .cardText:first-child,
-.cardText-first {
-    padding-top: 0.5rem;
-}
-
-.cardBox &gt; .cardText:last-child {
-    padding-bottom: 0.5rem;
-}
-
-.sessionCardButtons {
-    min-height: unset !important;
-}
-
-.dashboardDocument .sessionCardFooter &gt; div:nth-child(2) {
-    padding-top: 0.5rem;
-}
-
-.cardFooter-vibrant .cardText-secondary {
-    color: inherit;
-    opacity: 0.5;
-}
-
-.cardImageContainer {
-    border-radius: 0;
-}
-
-.formDialogHeader a,
-.toast {
-    color: #fff;
-}
-
-.toast {
-    background: #303030;
-    color: rgba(255, 255, 255, 0.87);
+.emby-checkbox:checked + span + .checkboxOutline {
+    background-color: rgb(var(--primary));
 }
 
 .formDialogFooter:not(.formDialogFooter-clear) {
-    border-top: 1px solid #ddd;
-    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    color: rgb(var(--text));
+    background: rgb(var(--bg-light));
+    border-top: 1px solid rgb(var(--border));
 }
 
 .appfooter,
-.formDialogFooter:not(.formDialogFooter-clear),
 .playlistSectionButton {
     color: rgb(var(--text));
     background: rgb(var(--bg-light));
@@ -565,559 +653,33 @@ fieldset {
     background: none;
 }
 
-.nowPlayingBarSecondaryText {
-    color: #999;
-}
-
-.itemSelectionPanel {
-    border: 1px solid #00a4dc;
-}
-
-.selectionCommandsPanel {
-    background: rgb(var(--primary));
-    color: rgb(var(--primary-text));
-    top: 0.5rem;
-    width: calc(100% - 2rem);
-    margin: 0 auto;
-    border-radius: 1rem;
-    box-sizing: border-box;
-    padding-top: 0.75rem;
-    padding-bottom: 0.75rem;
-}
-
-.upNextDialog-countdownText {
-    color: #00a4dc;
-}
-
-.alphaPicker {
-    border-radius: 999999px;
-    background: rgb(var(--bg-light));
-}
-
-.alphaPicker-fixed.alphaPicker-vertical {
-    height: calc(100% - 12rem);
-    top: 6.5rem !important;
-    overflow: hidden;
-}
-
-body:has(.appfooter:empty) .alphaPicker-fixed.alphaPicker-vertical {
-    height: calc(100% - 7rem);
-    top: 6.5rem !important;
-}
-
-.withSectionTabs .alphaPicker-fixed.alphaPicker-vertical {
-    height: calc(100% - 15rem);
-    top: 9.75rem !important;
-}
-
-body.withSectionTabs:has(.appfooter:empty)
-    .alphaPicker-fixed.alphaPicker-vertical {
-    height: calc(100% - 10.25rem);
-    top: 9.75rem !important;
-}
-
-.alphaPicker .alphaPickerButton {
-    padding: 1rem;
+.formDialogHeader a {
     color: rgb(var(--text));
-    background: rgb(var(--bg-light));
-    border-radius: 50%;
-    width: 3.5rem;
-    height: 3.5rem;
-    align-items: center;
-    font-weight: bold;
-    font-size: 1.25rem;
 }
 
-.alphaPicker .alphaPickerButton:hover {
-    background: rgb(var(--nord2));
-}
-
-.alphaPicker .alphaPickerButton:active {
-    background: rgb(var(--nord3));
-}
-
-.alphaPicker .alphaPickerButton-selected,
-.alphaPicker .alphaPickerButton-tv:focus {
-    color: rgb(var(--primary-text));
-    background: rgb(var(--primary));
-}
-
-.alphaPicker-fixed.alphaPicker-vertical .alphaPickerRow {
-    height: 100%;
-    overflow-y: auto;
-    justify-content: flex-start;
-}
-@media screen and (max-width: 380px) {
-    .alphaPicker-fixed.alphaPicker-vertical {
-        /* @FIXME(jakehamilton): The page-wide swipe gestures break when scrolling something horizontally. */
-        display: none;
-        visibility: hidden;
-
-        position: static;
-        overflow-y: hidden;
-        overflow-x: auto;
-    }
-    .alphaPicker-fixed.alphaPicker-vertical .alphaPickerRow {
-        flex-direction: row;
-        flex-wrap: nowrap;
-    }
-
-    .itemsContainer.padded-right-withalphapicker {
-        padding-right: max(env(safe-area-inset-right), 3.3%) !important;
-    }
-
-    .portraitCard {
-        width: calc(33.33333% - 0.5rem) !important;
-    }
-
-    .backdropCard .cardBox {
-        width: 100%;
-        margin-right: 0 !important;
-    }
-
-    .portraitCard .cardBox {
-        margin-right: 0 !important;
-    }
-
-    .libraryPage .itemsContainer {
-        gap: 0.5rem;
-    }
-}
-
-.itemsContainer {
-    gap: 1.5rem;
-}
-
-.itemsContainer.vertical-list {
-    gap: 0.5rem;
-}
-
-.itemsContainer &gt; .card &gt; .cardBox {
-    margin: 0 !important;
-}
-
-#seriesTab .itemsContainer,
-#episodesTab .itemsContainer,
-#studiosTab .itemsContainer,
-#musicRecommendedPage #albumsTab .itemsContainer,
-#musicRecommendedPage #albumArtistsTab .itemsContainer,
-#musicRecommendedPage #artistsTab .itemsContainer,
-#musicRecommendedPage #genresTab .itemsContainer {
-    justify-content: center;
-}
-
-.detailRibbon {
-    background: rgb(var(--bg-light));
-}
-
-.layout-tv .detailRibbon {
-    background: none;
-}
-
-.detailTableBodyRow-shaded:nth-child(even) {
-    background: #f8f8f8;
-    background: rgba(0, 0, 0, 0.1);
-}
-
-.listItem-border {
-    border: none !important;
-}
-
-.listItem {
-    padding-left: 1.25rem !important;
-    padding-right: 1.25rem !important;
-    border-radius: 99999px;
-    box-sizing: border-box;
-}
-
-.listItem + .listItem {
-    margin-top: 0.25rem !important;
-}
-
-.listItem:focus {
-    background: rgba(0, 0, 0, 0.2);
-}
-
-.listItem:hover {
-    background: rgba(var(--bg-light));
-}
-
-.itemsContainer.vertical-list &gt; .listItem &gt; .listItemImage:first-child {
-    margin-left: 0.5rem;
-}
-
-.itemsContainer.vertical-list &gt; .listItem &gt; .listItemImage {
-    border-radius: 0.5rem;
-}
-
-.lnkUserProfile.emby-button {
-    border-radius: 999999px;
-    overflow: hidden;
-}
-
-.userPreferencesPage .readOnlyContent .emby-button:focus {
-    background: transparent !important;
-}
-
-.actionSheetMenuItem:hover {
-    background-color: #ddd;
-}
-
-.progressring-spiner {
-    border-color: #00a4dc;
-}
-
-.mediaInfoText {
-    color: #333;
-    background: #fff;
-}
-
-.emby-input,
-.emby-textarea {
-    color: rgb(var(--text));
-    background: rgb(var(--bg-light));
-    /* border: 0.16em solid rgba(0, 0, 0, 0.158); */
-    border: 2px solid rgb(var(--bg-light));
-}
-
-.emby-input {
-    border-radius: 999999px;
-}
-
-.emby-textarea {
-    padding: 0.5rem 1rem;
-    border-radius: 1rem;
-    min-height: 8rem;
-    resize: vertical;
-}
-
-.emby-input {
-    padding-left: 1rem;
-    padding-right: 1rem;
-}
-
-.emby-input:focus,
-.emby-textarea:focus {
-    border-color: rgb(var(--primary));
-}
-
-.emby-select-withcolor {
-    color: rgb(var(--text));
-    background: rgb(var(--bg-light));
-    border: 2px solid rgb(var(--bg-light));
-}
-
-.emby-select {
-    border-radius: 999999px !important;
-    padding-left: 1rem !important;
-    padding-right: 1rem !important;
-}
-
-.emby-checkbox:checked + span + .checkboxOutline,
-.emby-select-withcolor:focus {
-    border-color: rgb(var(--primary));
-}
-
-.emby-select-focusscale:focus {
-    transform: none;
-}
-
-.emby-checkbox:focus + span + .checkboxOutline {
-    border-color: rgb(var(--text));
-}
-
-.emby-checkbox:checked + span + .checkboxOutline {
-    background-color: rgb(var(--primary));
-}
-
-.itemProgressBarForeground {
-    background: rgb(var(--primary));
-    /* background: linear-gradient( */
-    /*     90deg, */
-    /*     rgba(0, 210, 201, 1) 0%, */
-    /*     rgba(13, 194, 98, 1) 28%, */
-    /*     rgba(0, 75, 185, 1) 100% */
-    /* ); */
-}
-
-.itemProgressBar {
-    background: rgb(var(--nord2));
-    height: 0.18rem;
-}
-
+.itemProgressBar,
 .backgroundProgress &gt; div {
     background: rgb(var(--nord2));
 }
 
-.innerCardFooter {
-    /* border-radius: 0.14rem; */
-    /* margin: 0.4rem 0.5rem 0.4rem 0.5rem; */
+.itemProgressBar {
+    height: 2px;
 }
 
-.innerCardFooter .itemProgressBar {
-}
-
-.emby-checkbox:focus:not(:checked) + span + .checkboxOutline {
-    border-color: #00a4dc;
-}
-
-.emby-select-withcolor &gt; option {
-    color: #000;
-    background: #fff;
-}
-
-.emby-select-tv-withcolor:focus {
-    background-color: #00a4dc;
-    color: #fff;
+.itemProgressBarForeground {
+    background: rgb(var(--primary));
 }
 
 .itemProgressBarForeground-recording {
-    background-color: #cb272a;
+    background: rgb(var(--error));
 }
 
 .countIndicator,
 .fullSyncIndicator,
 .mediaSourceIndicator,
 .playedIndicator {
-    background: rgb(var(--primary));
-}
-
-.fullSyncIndicator {
-    color: #fff;
-}
-
-.mainDrawer {
-    background: rgb(var(--bg-light));
-}
-
-@media screen and (max-width: 380px) {
-    .mainDrawer {
-        width: clamp(210px, 70vw, 310px) !important;
-        left: calc(-1 * clamp(210px, 70vw, 310px)) !important;
-    }
-
-    .mainDrawer.drawer-open {
-        transform: translateX(
-            calc(clamp(210px, 70vw, 310px) + 0.5rem)
-        ) !important;
-    }
-}
-
-.navMenuOptionText {
-    font-weight: bold;
-}
-
-.navMenuOption:not(.navMenuOption-selected):hover {
-    background: rgb(var(--nord2));
-}
-
-.navMenuOption:not(.navMenuOption-selected):focus {
-    background: rgb(var(--nord3));
-}
-
-.navMenuOption-selected {
-    background: rgb(var(--primary)) !important;
-    color: rgb(var(--primary-text));
-}
-
-.mainDrawer {
-    height: calc(100% - 1rem);
-    top: 0.5rem !important;
-    border-radius: 1rem;
-    box-shadow: none;
-    box-sizing: border-box;
-}
-
-.mainDrawer-scrollContainer {
-    padding-left: 0.5rem;
-    padding-right: 0.5rem;
-}
-
-.mainDrawer.drawer-open {
-    transform: translateX(calc(100% + 1rem)) !important;
-}
-
-.tmla-mask.backdrop {
-    backdrop-filter: blur(8px);
-}
-
-[dir="ltr"] .navMenuOption,
-[dir="rtl"] .navMenuOption {
-    border-radius: 999999px !important;
-    padding-left: 1.5rem !important;
-    padding-right: 1.5rem !important;
-}
-
-.dashboardDocument .navMenuOption + .navMenuOption {
-    margin-top: 0.25rem !important;
-}
-
-.mainDrawer .material-icons.notifications {
-    background: transparent !important;
-}
-
-.dashboardDocument .mainDrawer {
-    height: calc(100% - 7rem);
-    top: 6.5rem !important;
-    border-radius: 1rem;
-}
-
-.dashboardDocument.withSectionTabs .mainDrawer {
-    height: calc(100% - 10.25rem);
-    top: 9.75rem !important;
-}
-
-.dashboardDocument .content-primary {
-    padding-top: 6.5rem !important;
-}
-
-.dashboardDocument.withSectionTabs .content-primary {
-    padding-top: 9.5rem !important;
-}
-
-.dashboardDocument .content-primary .paperList {
-    background: transparent;
-}
-
-[dir="ltr"] .dashboardDocument .mainDrawer {
-    left: 1rem !important;
-}
-
-[dir="rtl"] .dashboardDocument .mainDrawer {
-    right: 1rem !important;
-}
-
-.dashboardDocument .mainDrawer-scrollContainer {
-    margin-top: 0 !important;
-    padding-bottom: 0;
-    padding-left: 1rem;
-    padding-right: 1rem;
-}
-
-.material-icons.notifications,
-.material-icons.notifications_active {
-    background-color: rgb(var(--primary)) !important;
-}
-
-.material-icons.notifications_off {
-    background-color: rgb(var(--nord3)) !important;
-}
-
-.drawerContent {
-    padding-bottom: 0;
-}
-
-.emby-tabs {
-    padding: 0.25rem 0;
-}
-
-.emby-button:focus {
-    background: rgb(var(--nord2));
-}
-
-.emby-button.show-focus:focus {
-    transform: none;
-    background: rgb(var(--nord2));
-}
-
-.emby-tab-button {
-    color: rgb(var(--text-light));
-    font-size: 1rem;
-    padding: 0.75rem 1.25rem;
-    border-radius: 99999px;
-    font-weight: bold;
-}
-
-.emby-tab-button.show-focus:focus {
-    transform: none !important;
-    color: rgb(var(--bg)) !important;
-    background: rgb(var(--text)) !important;
-}
-
-.emby-tabs .emby-tab-button:not(:first-child) {
-    margin-left: 1rem;
-}
-
-.emby-tab-button-active {
     color: rgb(var(--primary-text));
     background: rgb(var(--primary));
-}
-
-.emby-tab-button.show-focus:focus {
-    color: rgb(var(--primary));
-}
-
-.emby-tab-button:not(.emby-tab-button-active):hover {
-    background: rgb(var(--nord2));
-}
-
-.emby-tab-button:not(.emby-tab-button-active):active {
-    background: rgb(var(--nord3));
-}
-
-.channelPrograms,
-.guide-channelHeaderCell,
-.programCell {
-    border-color: #555;
-    border-color: rgba(0, 0, 0, 0.1);
-}
-
-.programCell-sports {
-    background: #3949ab !important;
-}
-
-.programCell-movie {
-    background: #5e35b1 !important;
-}
-
-.programCell-kids {
-    background: #039be5 !important;
-}
-
-.programCell-news {
-    background: #43a047 !important;
-}
-
-.programCell-active {
-    background: rgba(0, 0, 0, 0.1) !important;
-}
-
-.guide-channelHeaderCell:focus,
-.programCell:focus {
-    background-color: #00a4dc !important;
-    color: #fff !important;
-}
-
-.guide-programTextIcon {
-    color: #1e1e1e;
-    background: #555;
-}
-
-.guide-headerTimeslots {
-    color: inherit;
-}
-
-.guide-date-tab-button {
-    color: #555;
-    color: rgba(0, 0, 0, 0.54);
-}
-
-.guide-date-tab-button.emby-tab-button-active,
-.guide-date-tab-button:focus {
-    color: #00a4dc;
-}
-
-.guide-date-tab-button.show-focus:focus {
-    background-color: #00a4dc;
-    color: #fff;
-}
-
-.infoBanner {
-    color: #000;
-    background: #fff3a5;
-    padding: 1em;
-    -webkit-border-radius: 0.25em;
-    border-radius: 0.25em;
 }
 
 .ratingbutton-icon-withrating {
@@ -1133,42 +695,117 @@ body.withSectionTabs:has(.appfooter:empty)
     color: rgb(var(--success));
 }
 
-.buttonActive {
-    color: rgb(var(--primary)) !important;
+.progressring-spiner {
+    border-color: rgb(var(--primary));
 }
 
-.cardPadder .cardImageIcon {
-    color: rgba(0, 0, 0, 0.1);
+.toast {
+    color: rgb(var(--text));
+    background: rgb(var(--bg-light));
+    border: 1px solid rgb(var(--border));
 }
 
-.cardBox {
-    border-radius: 0.5rem;
+.infoBanner {
+    color: rgb(var(--nord0));
+    background: rgb(var(--warning));
+    padding: 1em;
 }
 
-.card:focus .cardBox.visualCardBox,
-.card:focus .cardBox:not(.visualCardBox) .cardScalable {
-    border-radius: 0.5rem;
-    border-color: #00a4dc !important;
+.itemSelectionPanel {
+    border: 1px solid rgb(var(--primary));
 }
 
-.card.show-focus:not(.show-animation) .cardBox.visualCardBox,
-.card.show-focus:not(.show-animation)
-    .cardBox:not(.visualCardBox)
-    .cardScalable {
-    border-radius: 1rem;
+.selectionCommandsPanel {
+    color: rgb(var(--primary-text));
+    background: rgb(var(--primary));
+    top: 0;
+    width: 100%;
+    margin: 0;
+    padding: 0.75rem 1rem;
+    box-sizing: border-box;
 }
 
-.blurhash-canvas {
-    border-radius: 0.5rem;
+.alphaPicker {
+    background: rgb(var(--bg-light));
+    border: 1px solid rgb(var(--border));
 }
 
-.itemDetailImage,
-.cardOverlayContainer {
-    border-radius: 0rem;
+.alphaPicker-fixed.alphaPicker-vertical {
+    top: 6rem !important;
+    height: calc(100% - 11.5rem);
+    overflow: hidden;
+}
+
+body:has(.appfooter:empty) .alphaPicker-fixed.alphaPicker-vertical {
+    height: calc(100% - 6.5rem);
+}
+
+.withSectionTabs .alphaPicker-fixed.alphaPicker-vertical {
+    top: 9.25rem !important;
+    height: calc(100% - 14.5rem);
+}
+
+body.withSectionTabs:has(.appfooter:empty)
+    .alphaPicker-fixed.alphaPicker-vertical {
+    height: calc(100% - 9.75rem);
+}
+
+.alphaPicker-fixed.alphaPicker-vertical .alphaPickerRow {
+    height: 100%;
+    overflow-y: auto;
+    justify-content: flex-start;
+}
+
+.alphaPicker .alphaPickerButton {
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    align-items: center;
+    color: rgb(var(--text-light));
+    background: transparent;
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+.alphaPicker .alphaPickerButton:hover {
+    color: rgb(var(--text));
+    background: rgb(var(--hover));
+}
+
+.alphaPicker .alphaPickerButton:active {
+    background: rgb(var(--active));
+}
+
+.alphaPicker .alphaPickerButton-selected,
+.alphaPicker .alphaPickerButton-tv:focus {
+    color: rgb(var(--primary-text));
+    background: rgb(var(--primary));
+}
+
+@media (min-height: 31.25em) {
+    [dir="ltr"] .padded-right-withalphapicker {
+        padding-right: max(env(safe-area-inset-right), 3.3%);
+    }
+}
+
+.detailRibbon {
+    background: rgb(var(--bg-light));
+}
+
+.layout-tv .detailRibbon {
+    background: none;
+}
+
+.detailTableBodyRow-shaded:nth-child(even) {
+    background: rgb(var(--bg-light));
+}
+
+.layout-mobile .itemBackdrop {
+    margin-top: 0;
 }
 
 .metadataSidebarIcon {
-    color: #00a4dc;
+    color: rgb(var(--primary));
 }
 
 .jstree-default .jstree-wholerow-clicked,
@@ -1192,27 +829,112 @@ body.withSectionTabs:has(.appfooter:empty)
     align-items: center;
 }
 
-.userPreferencesPage .subtitleappearance-preview {
-    background: linear-gradient(
-        140deg,
-        rgb(var(--nord10)),
-        rgb(var(--nord12)),
-        rgb(var(--nord13)),
-        rgb(var(--nord14)),
-        rgb(var(--nord15))
-    ) !important;
+.channelPrograms,
+.guide-channelHeaderCell,
+.programCell {
+    border-color: rgb(var(--border));
 }
 
-#bookPlayer {
-    background: rgb(var(--bg));
+.programCell-sports {
+    background: rgb(var(--nord10)) !important;
 }
 
-#bookPlayer .bookPlayerButton {
-    color: rgb(var(--text)) !important;
+.programCell-movie {
+    background: rgb(var(--nord15)) !important;
 }
 
+.programCell-kids {
+    background: rgb(var(--nord8)) !important;
+}
+
+.programCell-news {
+    background: rgb(var(--nord14)) !important;
+}
+
+.programCell-active {
+    background: rgb(var(--bg-light)) !important;
+}
+
+.guide-channelHeaderCell:focus,
+.programCell:focus {
+    color: rgb(var(--primary-text)) !important;
+    background-color: rgb(var(--primary)) !important;
+}
+
+.guide-programTextIcon {
+    color: rgb(var(--bg));
+    background: rgb(var(--nord3));
+}
+
+.guide-headerTimeslots {
+    color: inherit;
+}
+
+.guide-date-tab-button {
+    color: rgb(var(--text-light));
+}
+
+.guide-date-tab-button.emby-tab-button-active,
+.guide-date-tab-button:focus {
+    color: rgb(var(--primary));
+}
+
+.guide-date-tab-button.show-focus:focus {
+    color: rgb(var(--primary-text));
+    background-color: rgb(var(--primary));
+}
+
+.dashboardDocument .mainDrawer {
+    height: calc(100% - 6rem);
+    top: 6rem !important;
+}
+
+.dashboardDocument.withSectionTabs .mainDrawer {
+    height: calc(100% - 9.25rem);
+    top: 9.25rem !important;
+}
+
+.dashboardDocument .content-primary {
+    padding-top: 6.5rem !important;
+}
+
+.dashboardDocument.withSectionTabs .content-primary {
+    padding-top: 9.5rem !important;
+}
+
+.dashboardDocument .content-primary .paperList {
+    background: transparent;
+}
+
+[dir="ltr"] .dashboardDocument .mainDrawer {
+    left: 0 !important;
+}
+
+[dir="rtl"] .dashboardDocument .mainDrawer {
+    right: 0 !important;
+}
+
+.dashboardDocument .mainDrawer-scrollContainer {
+    margin-top: 0 !important;
+    padding-bottom: 0;
+}
+
+.dashboardDocument .navMenuOption + .navMenuOption {
+    margin-top: 0.125rem !important;
+}
+
+.sessionCardButtons {
+    min-height: unset !important;
+}
+
+.dashboardDocument .sessionCardFooter &gt; div:nth-child(2) {
+    padding-top: 0.5rem;
+}
+
+.mdl-slider::-webkit-slider-thumb,
 .mdl-slider::-moz-range-thumb {
     background: rgb(var(--primary));
+    border-radius: 0 !important;
 }
 
 .mdl-slider-background-upper {
@@ -1224,46 +946,70 @@ body.withSectionTabs:has(.appfooter:empty)
 }
 
 .sliderBubble {
-    border-radius: 999999px;
-    overflow: hidden;
-    background: rgba(var(--nord2), 0.8);
-    backdrop-filter: blur(12px);
+    color: rgb(var(--text));
+    background: rgb(var(--bg-light));
+    border: 1px solid rgb(var(--border));
 }
 
-.sessionNowPlayingContent {
-    border-radius: 0 !important;
+.upNextDialog-countdownText {
+    color: rgb(var(--primary));
 }
 
-@media (min-height: 31.25em) {
-    [dir="ltr"] .padded-right-withalphapicker {
-        padding-right: 3.3%;
-        padding-right: max(env(safe-area-inset-right), 3.3%);
+.mediaInfoText {
+    color: rgb(var(--text));
+    background: rgb(var(--bg-light));
+    border: 1px solid rgb(var(--border));
+}
+
+#bookPlayer {
+    background: rgb(var(--bg));
+}
+
+#bookPlayer .bookPlayerButton {
+    color: rgb(var(--text)) !important;
+}
+
+.userPreferencesPage .subtitleappearance-preview {
+    background: linear-gradient(
+        135deg,
+        rgb(var(--nord3)),
+        rgb(var(--nord10))
+    ) !important;
+}
+
+@media screen and (max-width: 380px) {
+    .pageTitleWithLogo,
+    .pageTitle {
+        display: none;
     }
-}
 
-.verticalSection &gt; .itemsContainer,
-.verticalSection &gt; [is="emby-scroller"],
-.verticalSection &gt; div:nth-child(2) &gt; [is="emby-scroller"] {
-    margin-top: -1rem;
-    padding-top: 2rem;
-    padding-bottom: 2rem;
-}
+    .mainDrawer {
+        width: clamp(210px, 70vw, 310px) !important;
+        left: calc(-1 * clamp(210px, 70vw, 310px)) !important;
+    }
 
-/* .card.portraitCard.show-animation:focus &gt; .cardBox, */
-/* .card.overflowPortraitCard.show-animation:focus &gt; .cardBox { */
-/*     transform: scale(1.1); */
-/* } */
+    .alphaPicker-fixed.alphaPicker-vertical {
+        display: none;
+        visibility: hidden;
+    }
 
-.card.show-animation:focus &gt; .cardBox {
-    transform: scale(1.1);
-}
+    .itemsContainer.padded-right-withalphapicker {
+        padding-right: max(env(safe-area-inset-right), 3.3%) !important;
+    }
 
-.layout-mobile .itemBackdrop {
-    margin-top: 0;
-}
+    .libraryPage .itemsContainer {
+        gap: 0.5rem;
+    }
 
-.standalonePage {
-    padding-top: 6.5rem !important;
+    .portraitCard {
+        width: calc(33.33333% - 0.5rem) !important;
+    }
+
+    .portraitCard .cardBox,
+    .backdropCard .cardBox {
+        width: 100%;
+        margin-right: 0 !important;
+    }
 }</CustomCss>
   <SplashscreenEnabled>false</SplashscreenEnabled>
 </BrandingOptions>
