@@ -214,3 +214,9 @@ config for the remotely save plugin:
 - server address: `https://webdav.hcg-leo.duckdns.org`
 - run on startup: `1 second`
 - save on sync: `enabled`
+
+## vaultwarden
+
+```
+sudo docker compose -f /home/hcg_leo/fedora-server/vaultwarden/vaultwarden.yml up -d
+```

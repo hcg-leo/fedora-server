@@ -15,5 +15,5 @@ webdav.hcg-leo.duckdns.org {
 }
 
 vaultwarden.hcg-leo.duckdns.org {
-    reverse_proxy host.docker.internal:80
+    reverse_proxy host.docker.internal:8082
 }

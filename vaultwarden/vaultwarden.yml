@@ -6,6 +6,6 @@ services:
         volumes:
             - /home/hcg_leo/fedora-server/vaultwarden/data:/data
         ports:
-            - "8080:80"
+            - "8082:80"
         environment:
-            DOMAIN: "vaultwarden.hcg-leo.duckdns.org"
+            DOMAIN: "https://vaultwarden.hcg-leo.duckdns.org"
