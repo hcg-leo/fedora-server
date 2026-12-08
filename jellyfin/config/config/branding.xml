@@ -51,6 +51,8 @@ html {
 }
 
 .mdl-spinner__circle,
+.mdl-spinner__circle-clipper,
+.mdl-spinner__gap-patch,
 .progressring-bg,
 .progressring-spiner {
     border-radius: 50% !important;
