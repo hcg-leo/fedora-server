@@ -38,6 +38,10 @@ self hosting some stuff, all custom, and all [nord theme](https://github.com/nor
 │   ├── gluetun
 │   └── qbittorrent.yml
 ├── README.md
+├── study
+│   ├── data
+│   ├── study.sh
+│   └── study.yml
 ├── vikunja
 │   ├── config.yml
 │   ├── db
@@ -214,6 +218,25 @@ config for the remotely save plugin:
 - server address: `https://webdav.hcg-leo.duckdns.org`
 - run on startup: `1 second`
 - save on sync: `enabled`
+
+### study graphs
+
+```
+sudo docker compose -f /home/hcg_leo/fedora-server/study/study.yml up -d
+sudo docker restart caddy
+```
+
+adding someone
+
+```
+sudo sh /home/hcg_leo/fedora-server/study/study.sh add leo
+```
+
+removing someone
+
+```
+sudo sh /home/hcg_leo/fedora-server/study/study.sh remove leo
+```
 
 ## vaultwarden
 

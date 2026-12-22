@@ -9,3 +9,4 @@ services:
             - "8082:80"
         environment:
             DOMAIN: "https://vaultwarden.hcg-leo.duckdns.org"
+            SIGNUPS_ALLOWED: "false"
