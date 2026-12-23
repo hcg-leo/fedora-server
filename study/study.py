@@ -201,6 +201,10 @@ class Study(BaseHTTPRequestHandler):
                 if me.get('timer') and now >= me['timer']['start'] + TIMER * 60:
                     stop(me, now)
                     save(n, me)
+        for me in all.values():
+            for v in me.get('days', {}).values():
+                if 'count' in v:
+                    v['count'] = min(v['count'], sum(v.get(n, 0) for n in KINDS))
         if 'text/html' in self.headers.get('Accept', ''):
             return self.reply(200, page(all, self.headers.get('X-User'), now))
         self.reply(200, {n: {'joined': me.get('joined'), 'days': me.get('days', {})} for n, me in all.items()})
