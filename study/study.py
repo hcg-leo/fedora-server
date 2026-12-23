@@ -3,7 +3,7 @@ import os
 import re
 import threading
 import time
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from html import escape
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -15,6 +15,8 @@ START = 5
 GOAL = 30
 TIMER = 30
 KINDS = ('notes', 'timer', 'hand')
+DID = ('cards', 'words', 'strokes', 'notes', 'summaries', 'rnote', 'read', 'claude')
+LOG_DAYS = 28
 lock = threading.Lock()
 PAGE = '''<!doctype html>
 <html lang="en">
@@ -39,11 +41,27 @@ tr:nth-child(2) td:last-child { color: #88c0d0; }
 '''
 
 
-def num(v):
+def num(v, top=1440):
     try:
-        return max(0, min(1440, round(float(v))))
+        return max(0, min(top, round(float(v))))
     except (TypeError, ValueError, OverflowError):
         return 0
+
+
+def sessions(log):
+    out = []
+    for s in log[:60] if isinstance(log, list) else []:
+        if not isinstance(s, dict):
+            continue
+        subjects, did = s.get('subjects'), s.get('did')
+        at, to = (v if re.fullmatch(r'\d\d:\d\d', v := str(s.get(n))) else '' for n in ('at', 'to'))
+        out.append({
+            'at': at, 'to': to, 'min': num(s.get('min')),
+            'subjects': [str(x)[:40] for x in subjects[:10]] if isinstance(subjects, list) else [],
+            'how': s['how'] if s.get('how') in KINDS else 'hand',
+            'did': {n: num(did[n], 99999) for n in DID if did.get(n)} if isinstance(did, dict) else {},
+        })
+    return out
 
 
 def clean(days):
@@ -54,7 +72,7 @@ def clean(days):
         subjects = v.get('subjects')
         subjects = list(subjects.items())[:30] if isinstance(subjects, dict) else []
         out[k] = {n: num(v.get(n)) for n in KINDS} | {'subjects': {s[:40]: num(m) for s, m in subjects}}
-        out[k] |= {'min': sum(out[k][n] for n in KINDS), 'cards': num(v.get('cards'))}
+        out[k] |= {'min': sum(out[k][n] for n in KINDS), 'cards': num(v.get('cards')), 'log': sessions(v.get('log'))}
     return out
 
 
@@ -97,9 +115,11 @@ def stop(me, now):
     if mins < 1:
         return
     empty = {'min': 0, 'subjects': {}, 'timer': 0, 'count': 0}
+    at, to = (datetime.fromtimestamp(t).strftime('%H:%M') for t in (timer['start'], timer['start'] + mins * 60))
     v = me['days'].setdefault(str(date.fromtimestamp(timer['start'])), empty)
     for n in ('min', 'timer', 'count'):
         v[n] += mins
+    v.setdefault('log', []).append({'at': at, 'to': to, 'min': mins, 'subjects': [timer['subject']] if timer['subject'] else [], 'how': 'timer', 'did': {}})
     if timer['subject']:
         v['subjects'][timer['subject']] = v['subjects'].get(timer['subject'], 0) + mins
 
@@ -144,6 +164,10 @@ def load(path):
 
 
 def save(name, me):
+    old = str(date.today() - timedelta(LOG_DAYS))
+    for k, v in me.get('days', {}).items():
+        if k < old:
+            v.pop('log', None)
     new = DATA / f'{name}.new'
     new.write_text(json.dumps(me), 'utf8')
     os.replace(new, DATA / f'{name}.json')
