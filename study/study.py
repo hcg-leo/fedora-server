@@ -197,16 +197,16 @@ class Study(BaseHTTPRequestHandler):
         self.reply(303, '', Location='/')
 
     def do_PUT(self):
-        name = re.fullmatch(r'/([a-z0-9]+)\.json', self.path)
+        name = self.headers.get('X-User', '')
         try:
             days = clean(json.loads(self.rfile.read(int(self.headers['Content-Length'])))['days'])
         except (TypeError, ValueError, KeyError, AttributeError, RecursionError):
-            name = None
-        if not name:
+            days = None
+        if days is None or not re.fullmatch('[a-z0-9]+', name) or self.path != f'/{name}.json':
             return self.reply(400, {})
         with lock:
-            me, held = update(load(DATA / f'{name[1]}.json'), days, time.time())
-            save(name[1], me)
+            me, held = update(load(DATA / f'{name}.json'), days, time.time())
+            save(name, me)
         self.reply(200, {'held': held})
 
     def log_message(self, *_):

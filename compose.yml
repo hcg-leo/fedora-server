@@ -1,0 +1,97 @@
+services:
+    caddy:
+        image: caddy
+        restart: unless-stopped
+        ports:
+            - 80:80
+            - 443:443
+        volumes:
+            - ./caddy/caddyfile:/etc/caddy/Caddyfile:ro
+            - ./caddy/config:/config
+            - ./caddy/data:/data
+
+    duckdns:
+        image: lscr.io/linuxserver/duckdns
+        restart: unless-stopped
+        environment:
+            - SUBDOMAINS=hcg-leo
+            - TOKEN=${DUCKDNS_TOKEN}
+
+    forgejo:
+        image: codeberg.org/forgejo/forgejo:16
+        restart: unless-stopped
+        volumes:
+            - ./forgejo/forgejo:/data
+
+    jellyfin:
+        image: jellyfin/jellyfin
+        restart: unless-stopped
+        volumes:
+            - ./jellyfin/config:/config
+            - ./jellyfin/cache:/cache
+            - ./jellyfin/media/admin/movies:/movies
+            - ./jellyfin/media/admin/shows:/shows
+            - ./jellyfin/media/admin/music:/music
+            - ./qbittorrent/downloads:/downloads
+
+    gluetun:
+        image: qmcgaw/gluetun
+        restart: unless-stopped
+        cap_add:
+            - NET_ADMIN
+        devices:
+            - /dev/net/tun
+        environment:
+            - VPN_SERVICE_PROVIDER=protonvpn
+            - VPN_TYPE=wireguard
+            - WIREGUARD_PRIVATE_KEY=${WIREGUARD_PRIVATE_KEY}
+            - SERVER_CITIES=${SERVER_CITIES}
+            - PORT_FORWARD_ONLY=on
+            - VPN_PORT_FORWARDING=on
+            - VPN_PORT_FORWARDING_UP_COMMAND=/bin/sh -c 'wget -O- -nv --retry-connrefused --post-data "json={\"listen_port\":{{PORT}},\"current_network_interface\":\"{{VPN_INTERFACE}}\",\"random_port\":false,\"upnp\":false}" http://127.0.0.1:8080/api/v2/app/setPreferences'
+            - VPN_PORT_FORWARDING_DOWN_COMMAND=/bin/sh -c 'wget -O- -nv --retry-connrefused --post-data "json={\"listen_port\":0,\"current_network_interface\":\"lo\"}" http://127.0.0.1:8080/api/v2/app/setPreferences'
+        volumes:
+            - ./qbittorrent/gluetun:/gluetun
+
+    qbittorrent:
+        image: lscr.io/linuxserver/qbittorrent
+        restart: unless-stopped
+        network_mode: service:gluetun
+        environment:
+            - PUID=1000
+            - PGID=1000
+        volumes:
+            - ./qbittorrent/config:/config
+            - ./qbittorrent/downloads:/downloads
+            - ./jellyfin/media/admin/movies:/movies
+            - ./jellyfin/media/admin/shows:/shows
+
+    study:
+        image: python:3-alpine
+        restart: unless-stopped
+        command: python /study.py
+        init: true
+        environment:
+            - TZ=Europe/London
+        volumes:
+            - ./study/study.py:/study.py:ro
+            - ./study/data:/data
+
+    vaultwarden:
+        image: vaultwarden/server
+        restart: unless-stopped
+        environment:
+            - DOMAIN=https://vaultwarden.hcg-leo.duckdns.org
+            - SIGNUPS_ALLOWED=false
+        volumes:
+            - ./vaultwarden/data:/data
+
+    webdav:
+        image: rclone/rclone
+        restart: unless-stopped
+        command: serve webdav /data --addr :8081
+        environment:
+            - RCLONE_USER=${WEBDAV_USER}
+            - RCLONE_PASS=${WEBDAV_PASSWORD}
+        volumes:
+            - ./webdav/data:/data

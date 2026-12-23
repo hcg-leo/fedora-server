@@ -5,51 +5,27 @@ self hosting some stuff, all custom, and all [nord theme](https://github.com/nor
 ```
 .
 ├── caddy
-│   ├── caddyfile
-│   ├── caddy.yml
-│   ├── config
-│   └── data
-├── duckdns
-│   └── duckdns.yml
+│   └── caddyfile
+├── compose.yml
+├── .env.example
 ├── forgejo
-│   ├── forgejo
-│   │   └── gitea
-│   │       ├── conf
-│   │       │   └── app.ini.example
-│   │       └── public
-│   │           └── assets
-│   │               └── css
-│   │                   └── theme-nord.css
-│   └── forgejo.yml
+│   ├── app.ini.example
+│   └── forgejo
+│       └── gitea
+│           └── public
+│               └── assets
+│                   └── css
+│                       └── theme-nord.css
 ├── .gitignore
 ├── jellyfin
-│   ├── config
-│   │   └── config
-│   │       └── branding.xml
-│   ├── jellyfin.yml
-│   └── media
-│       └── user
-│           ├── movies
-│           ├── music
-│           └── shows
-├── qbittorrent
-│   ├── config
-│   ├── downloads
-│   ├── gluetun
-│   └── qbittorrent.yml
+│   └── config
+│       └── config
+│           └── branding.xml
+├── LICENSE
 ├── README.md
-├── study
-│   ├── data
-│   ├── study.sh
-│   └── study.yml
-├── vikunja
-│   ├── config.yml
-│   ├── db
-│   ├── files
-│   └── vikunja.yml
-└── webdav
-    ├── data
-    └── webdav.yml
+└── study
+    ├── study.py
+    └── study.sh
 ```
 
 > `git rm -r --cached .` `git add .` and `git ls-files | tree --fromfile .` to make the cool tree
@@ -88,15 +64,7 @@ sudo reboot
 
 ```
 sudo dnf install neovim git -y
-```
-
-```
-cd ~
-git clone https://github.com/hcg-leo/fedora-server
-```
-
-```
-sudo chown -R $USER:$USER /home/hcg_leo/fedora-server
+git clone https://github.com/hcg-leo/fedora-server ~/fedora-server
 ```
 
 ### docker
@@ -113,90 +81,79 @@ sudo dnf install docker-ce docker-ce-cli containerd.io docker-buildx-plugin dock
 sudo systemctl enable --now docker
 ```
 
-### duckdns
+### router
+
+forward ports 80 and 443 to the server at http://192.168.1.254/
+
+### settings
 
 ```
-cd /home/hcg_leo/fedora-server/duckdns
+cd ~/fedora-server
+mkdir -p qbittorrent/downloads jellyfin/media/admin/{movies,music,shows} forgejo/forgejo/gitea/conf
+cp forgejo/app.ini.example forgejo/forgejo/gitea/conf/app.ini
 cp .env.example .env
+chmod 600 .env
 nvim .env
 ```
 
-```
-sudo docker compose -f /home/hcg_leo/fedora-server/duckdns/duckdns.yml up -d
-```
+get the wireguard key from https://account.protonvpn.com/downloads wireguard configuration, or whatever vpn provider you use
+
+### start everything
 
 ```
-http://192.168.1.254/
+sudo docker compose up -d
 ```
 
-### caddy
+run it again after changing compose.yml or .env. after changing the caddyfile or study.py, restart them
 
 ```
-sudo docker compose -f /home/hcg_leo/fedora-server/caddy/caddy.yml up -d
+sudo docker compose restart caddy study
 ```
+
+## update
+
+```
+cd ~/fedora-server
+git pull
+sudo docker compose pull
+sudo docker compose up -d
+```
+
+## first time
 
 ### jellyfin
 
-```
-sudo docker compose -f /home/hcg_leo/fedora-server/jellyfin/jellyfin.yml up -d
-```
-
-> configure user spaces yourself sorry
+configure user spaces yourself sorry
 
 ### qbittorrent
-
-get the wireguard key from `https://account.protonvpn.com/downloads` wireguard configuration, or whatever vpn provider you use
-
-```
-cd /home/hcg_leo/fedora-server/qbittorrent
-cp .env.example .env
-nvim .env
-```
-
-```
-sudo docker compose -f /home/hcg_leo/fedora-server/qbittorrent/qbittorrent.yml up -d
-```
 
 get the temporary web ui password
 
 ```
-sudo docker logs qbittorrent
+sudo docker compose logs qbittorrent
 ```
 
 Settings --> Web UI --> Authentication - tick "bypass authentication for clients on localhost", then change your password
 
 Settings --> BitTorrent - uncheck "torrent queueing"
 
-Settings --> Advanced --> Network Interface - select `tun0` to bind your VPN
+Settings --> Advanced --> Network Interface - select tun0 to bind your VPN
 
 ```
-sudo docker compose -f /home/hcg_leo/fedora-server/qbittorrent/qbittorrent.yml up -d --force-recreate
+sudo docker compose up -d --force-recreate gluetun qbittorrent
 ```
 
-test at `https://ipleak.net/` with their torrent address detection 
+test at https://ipleak.net/ with their torrent address detection
 
 ### forgejo
 
 ```
-cd /home/hcg_leo/fedora-server/forgejo/forgejo/gitea/conf
-cp app.ini.example app.ini
+sudo docker compose exec -u git forgejo forgejo admin user create --admin --username hcg-leo --password 'password' --email 'email'
 ```
 
-```
-sudo docker compose -f /home/hcg_leo/fedora-server/forgejo/forgejo.yml up -d
-```
+then go to https://forgejo.hcg-leo.duckdns.org/user/settings
 
-#### managing forgejo accounts
-
-```
-sudo docker exec -u git forgejo forgejo admin user create --admin --username hcg-leo --password 'password' --email 'email'
-```
-
-then go to `https://forgejo.hcg-leo.duckdns.org/user/settings`
-
-#### open with option for zed editor
-
-go to https://forgejo.hcg-leo.duckdns.org/admin/config/settings and add the thing bellow
+for an open with zed option, add this at https://forgejo.hcg-leo.duckdns.org/admin/config/settings
 
 ```
 zed = zed://git/clone?repo={url}
@@ -204,42 +161,21 @@ zed = zed://git/clone?repo={url}
 
 ### webdav for obsidian sync
 
-```
-cd /home/hcg_leo/fedora-server/webdav
-cp .env.example .env
-nvim .env
-```
-
-```
-sudo docker compose -f /home/hcg_leo/fedora-server/webdav/webdav.yml up -d
-```
-
 config for the remotely save plugin:
-- server address: `https://webdav.hcg-leo.duckdns.org`
-- run on startup: `1 second`
-- save on sync: `enabled`
+- server address: https://webdav.hcg-leo.duckdns.org
+- run on startup: 1 second
+- save on sync: enabled
 
 ### study graphs
 
-```
-sudo docker compose -f /home/hcg_leo/fedora-server/study/study.yml up -d
-sudo docker restart caddy
-```
-
-adding someone
+adding someone, which prints their invite link
 
 ```
-sudo sh /home/hcg_leo/fedora-server/study/study.sh add leo
+sudo sh study/study.sh add leo
 ```
 
 removing someone
 
 ```
-sudo sh /home/hcg_leo/fedora-server/study/study.sh remove leo
-```
-
-## vaultwarden
-
-```
-sudo docker compose -f /home/hcg_leo/fedora-server/vaultwarden/vaultwarden.yml up -d
+sudo sh study/study.sh remove leo
 ```
