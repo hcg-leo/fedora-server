@@ -18,12 +18,9 @@
         const { STATE, SlideshowManager: bar } = window.slideshowPure;
         const state = STATE.slideshow;
         const start = bar.startTrailer;
+        const update = bar.updateCurrentSlide;
         let timer = state.slideInterval;
-        const fit = new ResizeObserver((logos) => {
-            for (const { target } of logos) {
-                if (target.offsetWidth) target.closest(".slide")?.style.setProperty("--split", `${84 + Math.max(target.offsetWidth, 180)}px`);
-            }
-        });
+        let away = false;
 
         Object.defineProperty(state, "slideInterval", {
             get: () => timer,
@@ -32,9 +29,22 @@
             },
         });
 
+        const pauseWhenAway = () => {
+            if (!document.getElementById("slides-container")?.offsetHeight) return;
+            const scrolled = window.scrollY > window.innerHeight / 2;
+            if (scrolled === away) return;
+            away = scrolled;
+            if (state.isPaused !== away) bar.togglePause();
+        };
+        window.addEventListener("scroll", pauseWhenAway, { passive: true });
+
+        bar.updateCurrentSlide = (...args) => {
+            pauseWhenAway();
+            return update.apply(bar, args);
+        };
+
         bar.startTrailer = (index, id, resume) => {
             if (state.currentSlideIndex !== index) return;
-            document.querySelectorAll("#slides-container .logo").forEach((logo) => fit.observe(logo));
             if (state.slideVideoIds[id] && !state.players[id]?.playVideo) setTimeout(bar.startTrailer, 100, index, id, resume);
             else start.call(bar, index, id, resume);
         };

@@ -491,7 +491,6 @@ a:not(.MuiButton-contained, .navMenuOption-selected, .button-submit):hover,
     color: var(--text) !important;
     font-family: "Geist Mono", ui-monospace, monospace !important;
     letter-spacing: 0 !important;
-    text-transform: none !important;
 }
 
 #slides-container .community-rating-star,
@@ -535,35 +534,61 @@ a:not(.MuiButton-contained, .navMenuOption-selected, .button-submit):hover,
     background: var(--bg) !important;
 }
 
+body,
+body :not(input, textarea, code, pre, .videoSubtitles, .videoSubtitles *),
+input::placeholder {
+    text-transform: lowercase !important;
+}
+
 @media (min-width: 768px) {
-    #slides-container {
-        --split: calc(84px + 26vw);
+    html:has(.homeSectionsContainer) {
+        scroll-snap-type: y mandatory;
     }
 
-    #slides-container :is(.dots-container, .pause-button, .ss-settings-toggle, .plot-container, .genre, .age-rating, .runTime, .separator-icon, .favorite-button) {
+    .homeSectionsContainer,
+    #slides-container {
+        --slideshow-height: 100vh;
+        --slideshow-content-top: 100vh;
+        --slideshow-page-offset: 50px;
+        scroll-snap-align: start;
+    }
+
+    #slides-container {
+        border: 0;
+    }
+
+    .homeSectionsContainer {
+        scroll-margin-top: 50px;
+    }
+
+    #slides-container :is(.dots-container, .pause-button, .ss-settings-toggle, .plot-container, .genre, .age-rating, .runTime, .separator-icon, .favorite-button, .gradient-overlay) {
         display: none !important;
+    }
+
+    #slides-container .backdrop-container {
+        inset: var(--slideshow-page-offset, 40px) 0 0;
+        width: auto;
+        height: auto;
     }
 
     #slides-container .backdrop {
         width: 100%;
+        height: 100%;
+        object-fit: cover;
         border-radius: 0;
         mask: none;
-        transition: opacity 0.4s;
-    }
-
-    #slides-container .backdrop.with-video {
-        opacity: 0;
+        opacity: 1;
     }
 
     #slides-container .video-container {
-        inset: var(--slideshow-page-offset, 40px) 0 0 var(--split);
+        inset: var(--slideshow-page-offset, 40px) 0 0;
         width: auto;
         height: auto;
         aspect-ratio: auto;
         container-type: size;
         overflow: hidden;
         z-index: 5;
-        mask: linear-gradient(to right, transparent, rgb(0 0 0 / 0.15) 60px, rgb(0 0 0 / 0.5) 130px, rgb(0 0 0 / 0.85) 200px, #000 270px);
+        mask: none;
     }
 
     #slides-container .video-container iframe {
@@ -576,25 +601,53 @@ a:not(.MuiButton-contained, .navMenuOption-selected, .button-submit):hover,
     }
 
     #slides-container .slide-content {
-        inset: var(--slideshow-page-offset, 40px) auto 0 84px;
-        width: 26vw;
+        inset: auto auto 24px 3.3%;
+        z-index: 6;
+        flex-flow: row wrap;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 16px 8px;
+        width: 60%;
+        height: auto;
         max-height: none;
-        justify-content: center;
-        gap: 16px;
     }
 
     #slides-container .logo-container {
-        flex: none;
+        flex: 0 0 100%;
         height: auto;
         margin: 0;
     }
 
     #slides-container .logo {
-        max-height: 220px;
+        max-width: 30vw;
+        max-height: min(160px, 18vh);
+        filter: drop-shadow(0 0 1px #eceff4) drop-shadow(0 0 1px #eceff4) drop-shadow(0 0 3px rgb(46 52 64 / 0.7)) !important;
+    }
+
+    #slides-container .button-container {
+        order: 1;
+        gap: 8px;
+        margin: 0;
+    }
+
+    #slides-container .play-button {
+        order: -1;
+    }
+
+    #slides-container .info-container {
+        order: 2;
+        box-sizing: border-box;
+        height: 2.75rem;
+        margin: 0;
+        padding: 0 14px;
+        background: var(--line);
+        border: 1px solid var(--strong);
     }
 
     #slides-container .misc-info {
-        gap: 16px;
+        gap: 14px;
+        height: 100%;
+        margin: 0;
     }
 
     #slides-container .arrow {
@@ -621,10 +674,15 @@ a:not(.MuiButton-contained, .navMenuOption-selected, .button-submit):hover,
     }
 
     #slides-container .volume-toggle {
-        inset: auto 0 0 auto;
-        padding: 6px 12px;
+        inset: auto 3.3% 24px auto;
+        display: flex;
+        align-items: center;
+        box-sizing: border-box;
+        height: 2.75rem;
+        padding: 0 14px;
         color: var(--text);
-        background: rgb(46 52 64 / 0.8);
+        background: var(--line);
+        border: 1px solid var(--strong);
         opacity: 1;
         visibility: visible;
         text-shadow: none;
@@ -640,6 +698,7 @@ a:not(.MuiButton-contained, .navMenuOption-selected, .button-submit):hover,
     }
 
     #slides-container .volume-toggle i {
+        display: flex;
         font-size: 0;
     }
 
