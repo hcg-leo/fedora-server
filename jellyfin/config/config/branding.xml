@@ -536,12 +536,12 @@ a:not(.MuiButton-contained, .navMenuOption-selected, .button-submit):hover,
 }
 
 @media (min-width: 768px) {
-    #slides-container :is(.dots-container, .pause-button, .ss-settings-toggle) {
-        display: none !important;
+    #slides-container {
+        --split: calc(84px + 26vw);
     }
 
-    #slides-container .backdrop-container {
-        overflow: hidden;
+    #slides-container :is(.dots-container, .pause-button, .ss-settings-toggle, .plot-container, .genre, .age-rating, .runTime, .separator-icon, .favorite-button) {
+        display: none !important;
     }
 
     #slides-container .backdrop {
@@ -552,20 +552,49 @@ a:not(.MuiButton-contained, .navMenuOption-selected, .button-submit):hover,
     }
 
     #slides-container .backdrop.with-video {
-        filter: blur(48px) !important;
-        transform: scale(1.15);
-        opacity: 0.6;
+        opacity: 0;
     }
 
     #slides-container .video-container {
-        inset: var(--slideshow-page-offset, 40px) 0 0 auto;
-        aspect-ratio: 16 / 9;
+        inset: var(--slideshow-page-offset, 40px) 0 0 var(--split);
+        width: auto;
+        height: auto;
+        aspect-ratio: auto;
+        container-type: size;
+        overflow: hidden;
         z-index: 5;
-        mask: linear-gradient(to right, transparent, rgb(0 0 0 / 0.3) 10%, rgb(0 0 0 / 0.8) 20%, #000 28%);
+        mask: linear-gradient(to right, transparent, rgb(0 0 0 / 0.15) 60px, rgb(0 0 0 / 0.5) 130px, rgb(0 0 0 / 0.85) 200px, #000 270px);
+    }
+
+    #slides-container .video-container iframe {
+        position: absolute;
+        inset: 50% auto auto 50% !important;
+        width: max(100cqw, 177.78cqh) !important;
+        height: max(100cqh, 56.25cqw) !important;
+        max-width: none !important;
+        transform: translate(-50%, -50%) !important;
     }
 
     #slides-container .slide-content {
-        left: 84px;
+        inset: var(--slideshow-page-offset, 40px) auto 0 84px;
+        width: 26vw;
+        max-height: none;
+        justify-content: center;
+        gap: 16px;
+    }
+
+    #slides-container .logo-container {
+        flex: none;
+        height: auto;
+        margin: 0;
+    }
+
+    #slides-container .logo {
+        max-height: 170px;
+    }
+
+    #slides-container .misc-info {
+        gap: 16px;
     }
 
     #slides-container .arrow {
