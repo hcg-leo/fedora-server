@@ -533,6 +533,91 @@ a:not(.MuiButton-contained, .navMenuOption-selected, .button-submit):hover,
 
 .bar-loading {
     background: var(--bg) !important;
+}
+
+@media (min-width: 768px) {
+    #slides-container :is(.dots-container, .pause-button, .ss-settings-toggle) {
+        display: none !important;
+    }
+
+    #slides-container .backdrop-container {
+        overflow: hidden;
+    }
+
+    #slides-container .backdrop {
+        width: 100%;
+        border-radius: 0;
+        mask: none;
+        transition: opacity 0.4s;
+    }
+
+    #slides-container .backdrop.with-video {
+        filter: blur(48px) !important;
+        transform: scale(1.15);
+        opacity: 0.6;
+    }
+
+    #slides-container .video-container {
+        inset: var(--slideshow-page-offset, 40px) 0 0 auto;
+        aspect-ratio: 16 / 9;
+        z-index: 5;
+        mask: linear-gradient(to right, transparent, rgb(0 0 0 / 0.3) 10%, rgb(0 0 0 / 0.8) 20%, #000 28%);
+    }
+
+    #slides-container .slide-content {
+        left: 84px;
+    }
+
+    #slides-container .arrow {
+        top: calc(50% + var(--slideshow-page-offset, 40px) / 2);
+        width: 40px;
+        height: 72px;
+        border-radius: 0;
+        color: var(--text);
+        background: rgb(46 52 64 / 0.6);
+        opacity: 1;
+        visibility: visible;
+    }
+
+    #slides-container .arrow i {
+        font-size: 28px;
+    }
+
+    #slides-container .left-arrow {
+        left: 0;
+    }
+
+    #slides-container .right-arrow {
+        right: 0;
+    }
+
+    #slides-container .volume-toggle {
+        inset: auto 0 0 auto;
+        padding: 6px 12px;
+        color: var(--text);
+        background: rgb(46 52 64 / 0.8);
+        opacity: 1;
+        visibility: visible;
+        text-shadow: none;
+    }
+
+    #slides-container :is(.arrow, .volume-toggle):hover {
+        color: var(--bg);
+        background: var(--frost);
+    }
+
+    #slides-container:not(:has(.slide.active .video-container.active)) .volume-toggle {
+        display: none;
+    }
+
+    #slides-container .volume-toggle i {
+        font-size: 0;
+    }
+
+    #slides-container .volume-toggle i::after {
+        content: "sound";
+        font: 13px "Geist Mono", ui-monospace, monospace;
+    }
 }</CustomCss>
   <SplashscreenEnabled>false</SplashscreenEnabled>
 </BrandingOptions>

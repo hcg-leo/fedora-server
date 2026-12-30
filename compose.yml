@@ -7,6 +7,7 @@ services:
             - 443:443
         volumes:
             - ./caddy/caddyfile:/etc/caddy/Caddyfile:ro
+            - ./jellyfin/mediabar.js:/srv/mediabar.js:ro
             - ./caddy/config:/config
             - ./caddy/data:/data
 

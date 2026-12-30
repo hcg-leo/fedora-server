@@ -1,5 +1,17 @@
 jellyfin.hcg-leo.duckdns.org {
-    reverse_proxy jellyfin:8096
+    @mediabar {
+        path /MediaBar/slideshowpure.js
+        not query plugin=1
+    }
+    handle @mediabar {
+        root * /srv
+        rewrite * /mediabar.js
+        header Cache-Control no-cache
+        file_server
+    }
+    handle {
+        reverse_proxy jellyfin:8096
+    }
 }
 
 forgejo.hcg-leo.duckdns.org {

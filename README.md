@@ -18,9 +18,10 @@ self hosting some stuff, all custom, and all [nord theme](https://github.com/nor
 │                       └── theme-nord.css
 ├── .gitignore
 ├── jellyfin
-│   └── config
-│       └── config
-│           └── branding.xml
+│   ├── config
+│   │   └── config
+│   │       └── branding.xml
+│   └── mediabar.js
 ├── LICENSE
 ├── README.md
 └── study
@@ -104,10 +105,10 @@ get the wireguard key from https://account.protonvpn.com/downloads wireguard con
 sudo docker compose up -d
 ```
 
-run it again after changing compose.yml or .env. after changing the caddyfile or study.py, restart them
+run it again after changing compose.yml or .env. after changing the caddyfile, mediabar.js, branding.xml or study.py, restart them
 
 ```
-sudo docker compose restart caddy study
+sudo docker compose restart caddy jellyfin study
 ```
 
 ## update
@@ -124,6 +125,8 @@ sudo docker compose up -d
 ### jellyfin
 
 configure user spaces yourself sorry
+
+the media bar needs the media bar and file transformation plugins. its settings are in jellyfin/mediabar.js, its look is at the end of branding.xml
 
 ### qbittorrent
 
