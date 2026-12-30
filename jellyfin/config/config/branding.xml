@@ -2,45 +2,46 @@
 <BrandingOptions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
   <LoginDisclaimer />
   <CustomCss>:root {
-    --nord0: 46, 52, 64;
-    --nord1: 59, 66, 82;
-    --nord2: 67, 76, 94;
-    --nord3: 76, 86, 106;
-    --nord4: 216, 222, 233;
-    --nord5: 229, 233, 240;
-    --nord6: 236, 239, 244;
-    --nord7: 143, 188, 187;
-    --nord8: 136, 192, 208;
-    --nord9: 129, 161, 193;
-    --nord10: 94, 129, 172;
-    --nord11: 191, 97, 106;
-    --nord12: 208, 135, 112;
-    --nord13: 235, 203, 139;
-    --nord14: 163, 190, 140;
-    --nord15: 180, 142, 173;
+    --bg: #2e3440;
+    --line: #3b4252;
+    --press: #434c5e;
+    --strong: #4c566a;
+    --faint: #7b88a1;
+    --text: #d8dee9;
+    --bright: #eceff4;
+    --frost: #88c0d0;
+    --red: #bf616a;
 
-    --bg: var(--nord0);
-    --bg-light: var(--nord1);
-    --border: var(--nord3);
-    --hover: var(--nord2);
-    --active: var(--nord3);
-
-    --text: var(--nord6);
-    --text-light: var(--nord4);
-
-    --primary: var(--nord9);
-    --primary-text: var(--nord0);
-    --tertiary: var(--nord10);
-
-    --success: var(--nord14);
-    --warning: var(--nord13);
-    --error: var(--nord11);
-}
-
-html {
-    color: rgb(var(--text));
     color-scheme: dark;
-    background: rgb(var(--bg));
+    accent-color: var(--frost);
+    scrollbar-color: var(--strong) transparent;
+
+    --jf-palette-background-default: var(--bg) !important;
+    --jf-palette-background-paper: var(--bg) !important;
+    --jf-palette-AppBar-defaultBg: var(--bg) !important;
+    --jf-palette-AppBar-darkBg: var(--bg) !important;
+    --jf-palette-FilledInput-bg: var(--line) !important;
+    --jf-palette-FilledInput-hoverBg: var(--press) !important;
+    --jf-palette-SnackbarContent-bg: var(--line) !important;
+    --jf-palette-Tooltip-bg: var(--line) !important;
+    --jf-palette-Button-inheritContainedBg: var(--line) !important;
+    --jf-palette-Button-inheritContainedHoverBg: var(--press) !important;
+    --jf-palette-divider: var(--line) !important;
+    --jf-palette-TableCell-border: var(--line) !important;
+    --jf-palette-action-hover: var(--line) !important;
+    --jf-palette-action-selected: var(--press) !important;
+    --jf-palette-action-active: var(--text) !important;
+    --jf-palette-text-primary: var(--text) !important;
+    --jf-palette-text-secondary: var(--faint) !important;
+    --jf-palette-text-disabled: var(--faint) !important;
+    --jf-palette-primary-main: var(--frost) !important;
+    --jf-palette-primary-light: var(--frost) !important;
+    --jf-palette-primary-dark: var(--frost) !important;
+    --jf-palette-primary-mainChannel: 136 192 208 !important;
+    --jf-palette-primary-contrastText: var(--bg) !important;
+    --jf-palette-secondary-main: var(--frost) !important;
+    --jf-palette-secondary-contrastText: var(--bg) !important;
+    --jf-palette-error-main: var(--red) !important;
 }
 
 *,
@@ -48,434 +49,490 @@ html {
 *::after {
     border-radius: 0 !important;
     box-shadow: none !important;
+    text-shadow: none !important;
 }
 
-.mdl-spinner__circle,
-.mdl-spinner__circle-clipper,
-.mdl-spinner__gap-patch,
-.progressring-bg,
-.progressring-spiner {
-    border-radius: 50% !important;
+@keyframes loading {
+    from {
+        background-position: -40% 0;
+    }
+
+    to {
+        background-position: 140% 0;
+    }
 }
 
-.mdl-spinner__layer-1,
-.mdl-spinner__layer-2,
-.mdl-spinner__layer-3,
-.mdl-spinner__layer-4 {
-    border-color: rgb(var(--primary));
+.mdl-spinner,
+.docspinner {
+    height: 3px !important;
+    width: 8em !important;
+    margin: 0 !important;
+    background: linear-gradient(var(--frost), var(--frost)) no-repeat var(--line) !important;
+    background-size: 30% 100% !important;
+    animation: loading 1.1s linear infinite !important;
 }
 
+.docspinner {
+    top: 50% !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+}
+
+.mdl-spinner__layer {
+    display: none !important;
+}
+
+html,
+body,
+button,
+input,
+select,
+textarea,
+.MuiTypography-root,
+.MuiButtonBase-root {
+    font-family: "Geist Mono", ui-monospace, monospace !important;
+}
+
+html,
+body,
 .backgroundContainer,
 .backgroundContainer.withBackdrop,
-.dialog,
+.mainDrawer,
 .nowPlayingPlaylist,
+.nowPlayingBarTop,
+.appfooter,
+.playlistSectionButton,
 #bookPlayer {
-    background: rgb(var(--bg));
+    background: var(--bg) !important;
+    color: var(--text);
 }
 
-.tmla-mask.backdrop {
-    background: rgba(var(--nord0), 0.7);
+.backdropContainer,
+.blurhash-canvas {
+    display: none !important;
 }
 
-.skinHeader-withBackground,
-.skinHeader.skinHeader-blurred,
-.formDialogHeader:not(.formDialogHeader-clear),
-.formDialogFooter:not(.formDialogFooter-clear),
-.appfooter,
-.playlistSectionButton,
-.detailRibbon,
-.detailTableBodyRow-shaded:nth-child(even),
-.cardBox,
-.cardFooter,
-.actionSheet,
-.centeredDialog,
-.collapseContent,
-.emby-collapsible-button,
-.emby-input,
-.emby-textarea,
-.emby-select-withcolor,
-.emby-select-withcolor &gt; option,
-.fab,
-.raised,
-.toast,
-.sliderBubble,
-.mediaInfoText,
-.alphaPicker,
-.wizardStartForm,
-.ui-corner-all,
-.ui-shadow {
-    background: rgb(var(--bg-light));
-}
-
-a[data-role="button"] {
-    background: rgb(var(--bg-light)) !important;
-}
-
-.paperList,
-.cardBox:not(.visualCardBox) .cardPadder {
-    background-color: rgba(var(--nord0), 0.4);
-}
-
-.cardBox {
-    overflow: hidden;
-}
-
-.dialog,
-.actionSheet,
-.centeredDialog,
-.cardBox,
-.collapseContent,
-.emby-collapsible-button,
-.emby-input,
-.emby-textarea,
-.emby-select-withcolor,
-.fab,
-.raised,
-.toast,
-.sliderBubble,
-.mediaInfoText,
-.alphaPicker,
-fieldset {
-    border: 1px solid rgb(var(--border));
-}
-
-.skinHeader {
-    color: rgb(var(--text));
-    border-bottom: 1px solid rgb(var(--border));
-}
-
-.videoPlayerContainer ~ .skinHeader {
-    background: transparent !important;
-    border-bottom: none;
-}
-
-.formDialogFooter:not(.formDialogFooter-clear) {
-    border-top: 1px solid rgb(var(--border));
-}
-
-.channelPrograms,
-.guide-channelHeaderCell,
-.programCell,
-.libraryPage .editPageSidebar {
-    border-color: rgb(var(--border));
-}
-
-.actionsheetDivider {
-    background: rgb(var(--border));
-}
-
-.itemSelectionPanel {
-    border: 1px solid rgb(var(--primary));
-}
-
-.card:focus .cardBox.visualCardBox,
-.card:focus .cardBox:not(.visualCardBox) .cardScalable {
-    border: 1px solid rgb(var(--primary)) !important;
-}
-
-.formDialogFooter:not(.formDialogFooter-clear),
-.formDialogHeader a,
-.appfooter,
-.playlistSectionButton,
-.fab,
-.raised,
-.emby-input,
-.emby-textarea,
-.emby-select-withcolor,
-.toast,
-.mediaInfoText,
-.checkboxListLabel,
-.inputLabel,
-.inputLabelUnfocused,
-.paperListLabel,
-.selectLabel,
-.textareaLabelUnfocused,
-.textareaLabel {
-    color: rgb(var(--text));
-}
-
-.checkboxLabel {
-    color: inherit;
+a:not(.MuiButton-root, .navMenuOption-selected, .button-submit),
+.button-link,
+.textActionButton,
+.emby-tab-button,
+.sectionTitle,
+.cardText,
+.listItemBodyText,
+.paper-icon-button-light,
+.checkboxLabel,
+.fieldDescription {
+    color: var(--text) !important;
 }
 
 .cardText-secondary,
+.secondary,
 .fieldDescription,
-.guide-programNameCaret,
-.listItem .secondary,
-.nowPlayingBarSecondaryText,
-.programSecondaryTitle,
-.secondaryText,
-.alphaPicker .alphaPickerButton,
-.guide-date-tab-button,
-.emby-tab-button {
-    color: rgb(var(--text-light));
+.listItemBodyText.secondary,
+.itemMiscInfo,
+.detailsGroupItem .label,
+.trackSelections .selectLabel,
+.inputLabel,
+.selectLabel,
+.textareaLabel,
+.alphaPickerButton {
+    color: var(--faint) !important;
 }
 
-.cardFooter-vibrant .cardText-secondary {
-    color: inherit;
-    opacity: 0.5;
-}
-
-.cardPadder .cardImageIcon {
-    color: rgb(var(--nord2));
-}
-
-.guide-headerTimeslots {
-    color: inherit;
-}
-
-.listItem:hover,
-.actionSheet .listItem:hover,
-.actionSheetMenuItem:hover,
-.navMenuOption:not(.navMenuOption-selected):hover,
-.emby-tab-button:not(.emby-tab-button-active):hover,
-.alphaPicker .alphaPickerButton:hover,
-.fab:hover,
-.raised:hover,
-.emby-button:focus {
-    background: rgb(var(--hover));
-}
-
-.listItem:focus,
-.actionSheet .listItem:focus,
-.navMenuOption:not(.navMenuOption-selected):focus,
-.emby-tab-button:not(.emby-tab-button-active):active,
-.alphaPicker .alphaPickerButton:active,
-.fab:focus,
-.raised:focus {
-    background: rgb(var(--active));
-}
-
-.alphaPicker .alphaPickerButton:hover {
-    color: rgb(var(--text));
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .paper-icon-button-light:hover:not(:disabled),
-    .cardFooter .paper-icon-button-light:hover:not(:disabled) {
-        background-color: rgb(var(--hover));
-    }
-
-    .cardOverlayButton.paper-icon-button-light:hover:not(:disabled),
-    .cardOverlayButton.cardOverlayButton:hover:not(:disabled) {
-        background-color: rgba(var(--nord2), 0.2) !important;
-    }
-
-    .cardBox .cardOverlayButton.cardOverlayFab-primary:hover {
-        background-color: rgba(var(--primary), 0.8) !important;
-    }
-}
-
-.cardBox .cardOverlayButton.cardOverlayFab-primary {
-    background-color: rgba(var(--bg-light), 0.7) !important;
-}
-
-.cardBox .cardScalable .cardOverlayButtonIcon {
-    background-color: transparent !important;
-}
-
-.cardBox .cardScalable .cardOverlayButton:active:not(:disabled) {
-    background-color: rgba(var(--nord3), 0.2) !important;
-}
-
-.emby-tab-button-active,
-.navMenuOption-selected,
-.alphaPicker .alphaPickerButton-selected,
-.selectionCommandsPanel,
-.countIndicator,
-.fullSyncIndicator,
-.mediaSourceIndicator,
-.playedIndicator,
-.guide-date-tab-button.show-focus:focus {
-    color: rgb(var(--primary-text));
-    background: rgb(var(--primary));
-}
-
-.navMenuOption-selected {
-    background: rgb(var(--primary)) !important;
-}
-
-.guide-channelHeaderCell:focus,
-.programCell:focus {
-    color: rgb(var(--primary-text)) !important;
-    background-color: rgb(var(--primary)) !important;
-}
-
-.button-submit {
-    color: rgb(var(--primary-text));
-    background: rgb(var(--primary));
-    border-color: rgb(var(--primary));
-}
-
-.button-submit:hover,
-.button-submit:focus {
-    background: rgb(var(--nord8));
-    border-color: rgb(var(--nord8));
-}
-
-.button-delete {
-    color: rgb(var(--nord6));
-    background: rgb(var(--error));
-    border-color: rgb(var(--error));
-}
-
-.button-flat:hover,
-.button-flat:focus {
-    background: transparent !important;
-}
-
+a:not(.MuiButton-contained, .navMenuOption-selected, .button-submit):hover,
+.button-link:hover,
+.textActionButton:hover,
 .button-flat:focus,
-.buttonActive {
-    color: rgb(var(--primary)) !important;
-}
-
-.button-link,
+.buttonActive,
 .inputLabelFocused,
 .selectLabelFocused,
 .textareaLabelFocused,
-.metadataSidebarIcon,
 .upNextDialog-countdownText,
-.guide-date-tab-button.emby-tab-button-active,
-.guide-date-tab-button:focus {
-    color: rgb(var(--primary));
+.starIcon,
+.playstatebutton-icon-played,
+.downloadbutton-icon-on,
+.downloadbutton-icon-complete {
+    color: var(--frost) !important;
+}
+
+.cardOverlayButton [data-testid="CheckIcon"].MuiSvgIcon-colorError {
+    color: var(--frost) !important;
+}
+
+.ratingbutton-icon-withrating {
+    color: var(--red) !important;
+}
+
+.skinHeader,
+.MuiAppBar-root {
+    background: var(--bg) !important;
+    backdrop-filter: none !important;
+}
+
+.osdHeader {
+    height: auto !important;
+    padding-bottom: 0 !important;
+}
+
+.MuiAppBar-root .MuiToolbar-root {
+    border-bottom: 1px solid var(--line);
+}
+
+.MuiPaper-root {
+    background-image: none !important;
+}
+
+.dialog,
+.actionSheet,
+.toast,
+.MuiMenu-paper,
+.MuiPopover-paper,
+.MuiDialog-paper,
+.playerStats,
+.upNextContainer,
+.sliderBubble,
+.iconOsd {
+    background: var(--bg) !important;
+    color: var(--text) !important;
+    border: 1px solid var(--strong) !important;
+}
+
+.formDialogHeader,
+.formDialogFooter {
+    background: var(--bg) !important;
+    border: 0 solid var(--line);
+}
+
+.formDialogHeader {
+    border-bottom-width: 1px;
+}
+
+.formDialogFooter {
+    border-top-width: 1px;
+}
+
+.dialogBackdrop {
+    background: #2e3440 !important;
+}
+
+.raised,
+.fab,
+.emby-input,
+.emby-textarea,
+.emby-select,
+.emby-select-withcolor,
+.emby-collapsible-button {
+    background: var(--line) !important;
+    color: var(--text) !important;
+    border: 1px solid var(--strong) !important;
 }
 
 .emby-input:focus,
 .emby-textarea:focus,
-.emby-select-withcolor:focus,
-.emby-checkbox:checked + span + .checkboxOutline {
-    border-color: rgb(var(--primary));
+.emby-select:focus,
+.emby-select-withcolor:focus {
+    border-color: var(--frost) !important;
+}
+
+.raised:hover,
+.raised:focus,
+.fab:hover,
+.listItem:hover,
+.navMenuOption:not(.navMenuOption-selected):hover,
+.actionSheetMenuItem:hover {
+    background: var(--line) !important;
+}
+
+.paper-icon-button-light,
+.paper-icon-button-light:hover,
+.paper-icon-button-light:focus,
+.emby-tab-button,
+.alphaPickerButton,
+.cardOverlayButton,
+.cardOverlayButtonIcon,
+.trackSelections .emby-select,
+.trackSelections .emby-select-withcolor,
+.MuiChip-root {
+    background: none !important;
+    border: 0 !important;
+}
+
+.paper-icon-button-light:hover,
+.paper-icon-button-light:focus-visible,
+.cardOverlayButton:hover,
+.emby-tab-button:hover,
+.emby-tab-button-active,
+.alphaPickerButton:hover,
+.alphaPickerButton-selected {
+    color: var(--frost) !important;
+}
+
+.MuiChip-root {
+    color: var(--faint) !important;
+}
+
+.raised:hover,
+.raised:focus {
+    background: var(--press) !important;
+}
+
+.button-submit,
+.navMenuOption-selected,
+.selectionCommandsPanel,
+.countIndicator,
+.playedIndicator,
+.mediaSourceIndicator,
+.MuiButton-contained,
+.programCell:focus,
+.guide-channelHeaderCell:focus {
+    background: var(--frost) !important;
+    color: var(--bg) !important;
+    border-color: var(--frost) !important;
+}
+
+.button-submit:hover,
+.button-submit:focus {
+    background: var(--bright) !important;
+    border-color: var(--bright) !important;
+}
+
+.button-delete {
+    background: var(--red) !important;
+    color: var(--bright) !important;
+    border-color: var(--red) !important;
 }
 
 .checkboxOutline {
-    border-color: currentColor;
-}
-
-.emby-checkbox:focus + span + .checkboxOutline {
-    border-color: rgb(var(--text));
+    border: 1px solid var(--faint) !important;
 }
 
 .emby-checkbox:checked + span + .checkboxOutline {
-    background-color: rgb(var(--primary));
+    background: var(--frost) !important;
+    border-color: var(--frost) !important;
+    color: var(--bg) !important;
 }
 
 .itemProgressBar,
-.backgroundProgress &gt; div,
-.mdl-slider-background-upper {
-    background: rgb(var(--nord2));
+.backgroundProgress,
+.MuiLinearProgress-root,
+.mdl-slider-background-flex,
+.taskProgressOuter {
+    background: var(--strong) !important;
 }
 
 .itemProgressBarForeground,
-.mdl-slider-background-lower {
-    background: rgb(var(--primary));
-}
-
-.mdl-slider::-webkit-slider-thumb {
-    background: rgb(var(--primary));
-    border-radius: 0 !important;
+.playbackProgress div,
+.MuiLinearProgress-bar,
+.mdl-slider-background-lower,
+.taskProgressInner,
+.iconOsdProgressInner {
+    background: var(--frost) !important;
 }
 
 .mdl-slider::-moz-range-thumb {
-    background: rgb(var(--primary));
-    border-radius: 0 !important;
+    background: var(--frost) !important;
+    border: 0;
+    border-radius: 0;
 }
 
-.progressring-spiner {
-    border-color: rgb(var(--primary));
+.mdl-slider::-webkit-slider-thumb {
+    background: var(--frost) !important;
+    border-radius: 0;
 }
 
-.itemProgressBarForeground-recording,
-.ratingbutton-icon-withrating {
-    color: rgb(var(--error));
+.cardBox {
+    background: none !important;
+    border: 0 !important;
 }
 
-.itemProgressBarForeground-recording {
-    background: rgb(var(--error));
+.cardScalable {
+    background: var(--line) !important;
 }
 
-.downloadbutton-icon-complete,
-.downloadbutton-icon-on {
-    color: rgb(var(--tertiary));
+.card:hover .cardScalable::after,
+.card:has(:focus-visible) .cardScalable::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border: 1px solid var(--frost);
+    pointer-events: none;
 }
 
-.playstatebutton-icon-played {
-    color: rgb(var(--success));
+.cardImageIcon,
+.listItemIcon {
+    color: var(--text) !important;
+    background: none !important;
+}
+
+.cardFooter,
+.cardPadder,
+.cardImageContainer,
+.defaultCardBackground {
+    background-color: transparent !important;
+}
+
+.cardOverlayContainer {
+    background: none !important;
+    transition: none !important;
+}
+
+.cardOverlayContainer .cardOverlayButton.cardOverlayButton-hover {
+    background: var(--bg) !important;
+    transition: none !important;
+}
+
+.cardOverlayContainer &gt; .cardOverlayFab-primary,
+.cardOverlayContainer &gt; .cardOverlayFab-primary:hover {
+    transform: none !important;
+    transition: none !important;
+}
+
+.listItemImageButton,
+.listItemImageButton:hover {
+    background: var(--bg) !important;
+    transform: none !important;
+    transition: none !important;
+}
+
+.cardText {
+    text-align: left !important;
+    padding-left: 0 !important;
+}
+
+.homeSectionsContainer .card:is([data-type$="Folder"], [data-type="UserView"]):not(:has(.defaultCardBackground)) .cardText {
+    display: none !important;
+}
+
+.innerCardFooter {
+    background: rgba(46, 52, 64, 0.8) !important;
+}
+
+.alphaPicker {
+    background: none !important;
+    border: 0 !important;
+}
+
+.itemBackdrop::after,
+.detailRibbon {
+    background: var(--bg) !important;
+}
+
+.itemBackdrop::after {
+    opacity: 0.4;
+}
+
+.mediaInfoOfficialRating {
+    border: 1px solid var(--strong) !important;
+    background: none !important;
+    color: var(--faint) !important;
+}
+
+.listItem,
+.paperList,
+.detailTableBodyRow {
+    background: none !important;
+    border-color: var(--line) !important;
+}
+
+.videoOsdBottom {
+    background: var(--bg) !important;
+    border-top: 1px solid var(--line);
+    padding-top: 1em !important;
+}
+
+.nowPlayingBar {
+    border-top: 1px solid var(--line);
 }
 
 .infoBanner {
-    color: rgb(var(--nord0));
-    background: rgb(var(--warning));
+    background: var(--line) !important;
+    color: var(--text) !important;
 }
 
-.mainDrawer {
-    background: rgb(var(--bg-light));
+#loginPage h1 {
+    display: none;
 }
 
-[dir="ltr"] .mainDrawer {
-    border-right: 1px solid rgb(var(--border));
+#loginPage form,
+#loginPage .readOnlyContent {
+    max-width: 22em;
 }
 
-[dir="rtl"] .mainDrawer {
-    border-left: 1px solid rgb(var(--border));
+.homeSectionsContainer,
+#slides-container {
+    --slideshow-height: 60vh;
+    --slideshow-content-top: 60vh;
+    --slideshow-bottom-fade: none;
+    --slideshow-video-side-fade: none;
+    --slideshow-dots-reserve: 3rem;
+    --slideshow-font: "Geist Mono", ui-monospace, monospace;
 }
 
-.jstree-default .jstree-wholerow-clicked,
-.jstree-default .jstree-wholerow-hovered {
-    background: rgb(var(--primary)) !important;
+#slides-container {
+    border-bottom: 1px solid var(--line);
 }
 
-.jstree-default .material-icons {
-    color: rgb(var(--primary)) !important;
+#slides-container .backdrop,
+#slides-container .logo {
+    animation: none !important;
+    filter: none !important;
 }
 
-.jstree-default .jstree-wholerow-clicked ~ a .material-icons,
-.jstree-default .jstree-wholerow-hovered ~ a .material-icons {
-    color: rgb(var(--text)) !important;
+#slides-container .backdrop-overlay {
+    display: none !important;
 }
 
-.programCell-sports {
-    background: rgb(var(--nord10)) !important;
+#slides-container .gradient-overlay {
+    background: linear-gradient(to right, var(--bg) 0, rgba(46, 52, 64, 0.8) 35%, transparent 75%) !important;
 }
 
-.programCell-movie {
-    background: rgb(var(--nord15)) !important;
+#slides-container .slide-content :is(.plot, .genre, .date, .runTime, .misc-info, .info-container) {
+    color: var(--text) !important;
+    font-family: "Geist Mono", ui-monospace, monospace !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
 }
 
-.programCell-kids {
-    background: rgb(var(--nord8)) !important;
+#slides-container .community-rating-star,
+#slides-container .favorite-button.favorited {
+    color: var(--frost) !important;
 }
 
-.programCell-news {
-    background: rgb(var(--nord14)) !important;
+#slides-container :is(.play-button, .detail-button, .favorite-button) {
+    height: 2.75rem !important;
+    color: var(--text) !important;
+    background: var(--line) !important;
+    border: 1px solid var(--strong) !important;
+    backdrop-filter: none !important;
+    transform: none !important;
 }
 
-.programCell-active {
-    background: rgb(var(--bg-light)) !important;
+#slides-container .play-button {
+    color: var(--bg) !important;
+    background: var(--frost) !important;
+    border-color: var(--frost) !important;
 }
 
-.guide-programTextIcon {
-    color: rgb(var(--bg));
-    background: rgb(var(--nord3));
+#slides-container :is(.detail-button, .favorite-button):hover {
+    border-color: var(--frost) !important;
 }
 
-.defaultCardBackground1 {
-    background-color: rgb(var(--nord9));
+#slides-container .dot {
+    background: var(--strong) !important;
 }
 
-.defaultCardBackground2 {
-    background-color: rgb(var(--nord11));
+#slides-container .dot.active,
+.progress-bar {
+    background: var(--frost) !important;
 }
 
-.defaultCardBackground3 {
-    background-color: rgb(var(--nord12));
+.unfilled-bar {
+    background: var(--line) !important;
 }
 
-.defaultCardBackground4 {
-    background-color: rgb(var(--nord14));
-}
-
-.defaultCardBackground5 {
-    background-color: rgb(var(--nord15));
+.bar-loading {
+    background: var(--bg) !important;
 }</CustomCss>
   <SplashscreenEnabled>false</SplashscreenEnabled>
 </BrandingOptions>
