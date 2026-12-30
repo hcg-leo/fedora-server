@@ -19,6 +19,11 @@
         const state = STATE.slideshow;
         const start = bar.startTrailer;
         let timer = state.slideInterval;
+        const fit = new ResizeObserver((logos) => {
+            for (const { target } of logos) {
+                if (target.offsetWidth) target.closest(".slide")?.style.setProperty("--split", `${84 + Math.max(target.offsetWidth, 180)}px`);
+            }
+        });
 
         Object.defineProperty(state, "slideInterval", {
             get: () => timer,
@@ -29,6 +34,7 @@
 
         bar.startTrailer = (index, id, resume) => {
             if (state.currentSlideIndex !== index) return;
+            document.querySelectorAll("#slides-container .logo").forEach((logo) => fit.observe(logo));
             if (state.slideVideoIds[id] && !state.players[id]?.playVideo) setTimeout(bar.startTrailer, 100, index, id, resume);
             else start.call(bar, index, id, resume);
         };

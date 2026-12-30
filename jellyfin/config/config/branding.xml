@@ -590,7 +590,7 @@ a:not(.MuiButton-contained, .navMenuOption-selected, .button-submit):hover,
     }
 
     #slides-container .logo {
-        max-height: 170px;
+        max-height: 220px;
     }
 
     #slides-container .misc-info {
